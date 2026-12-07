@@ -37,6 +37,7 @@ Superspace's core offering is operational infrastructure for growing businesses.
 - [Superspace website](https://superspaceos.com/): Why operational software should adapt to the business, and what it looks like in use.
 - [Product](https://superspaceos.com/product): The operator experience: Inbox, workspaces, governed actions, proposals and history.
 - [Capabilities](https://superspaceos.com/capabilities): Reusable operational capabilities, starting with Resource Allocation (in development).
+- [Intelligence](https://superspaceos.com/intelligence): How Superspace grounds AI in shared operational context, the published research behind the approach, and clearly labeled engineering hypotheses. Not a separately licensed product.
 - [How it works](https://superspaceos.com/how-it-works): Assisted deployment, managed software, the underlying platform, and current product status.
 - [Company](https://superspaceos.com/company): Why Superspace exists, its founder, and the long-term vision.
 `,

@@ -60,6 +60,7 @@ export function Brand({
 const navigation = [
   { href: "/product", label: "Product" },
   { href: "/capabilities", label: "Capabilities" },
+  { href: "/intelligence", label: "Intelligence" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/company", label: "Company" },
 ] as const;
