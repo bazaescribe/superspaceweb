@@ -11,6 +11,9 @@ import {
   scenario,
   scenarioCases,
   syntheticPolicies,
+  caseStudy,
+  caseFindingOpen,
+  defaultVolumeIndex,
   taskVolumes,
 } from "../src/lib/intelligence.ts";
 
@@ -35,6 +38,13 @@ test("reliability splits every volume into successes and failures at 75% and 95%
     close(result.contextual.failed, tasks * 0.05);
     close(result.failureRatio, 5);
   }
+  const prefilled = reliability(1_000);
+  assert.deepEqual([prefilled.baseline.failed, prefilled.contextual.failed].map(Math.round), [250, 50]);
+  close(prefilled.fewerToReview, 200);
+});
+
+test("the shared scenario is prefilled at 1,000 tasks per month", () => {
+  assert.equal(taskVolumes[defaultVolumeIndex], 1_000);
 });
 
 test("a 60% inference reduction gives 2.5x processing capacity", () => {
@@ -43,6 +53,17 @@ test("a 60% inference reduction gives 2.5x processing capacity", () => {
   close(result.contextualUnits, 400);
   close(result.savedUnits, 600);
   close(result.capacity, 2_500);
+  close(result.baselineCost, 100);
+  close(result.contextualCost, 40);
+});
+
+test("CNT-1005 is a finding until the appointment confirmation is recorded", () => {
+  assert.equal(caseStudy.container, "CNT-1005");
+  assert.equal(caseFindingOpen(false), true);
+  assert.equal(caseFindingOpen(true), false);
+  const records = new Set([caseStudy.container, ...caseStudy.records.map((r) => r.id)]);
+  for (const condition of caseStudy.conditions) assert.ok(records.has(condition.record), condition.record);
+  assert.ok(scenarioCases.some((c) => c.id === "CNT-1005" && c.finding === "true"));
 });
 
 test("combined scenario: 68.4% lower cost per successful task, about 3.17x efficiency", () => {
@@ -71,7 +92,7 @@ test("every publication links to its arXiv record and states limitations", () =>
   for (const paper of publications) {
     const id = paper.venue.replace("arXiv:", "");
     assert.equal(paper.url, `https://arxiv.org/abs/${id}`);
-    assert.ok(paper.limitations.length > 0, paper.id);
+    assert.ok(paper.limitation && paper.tested && paper.found, paper.id);
     assert.ok(paper.figures.length > 0, paper.id);
   }
 });
@@ -88,7 +109,13 @@ test("Intelligence copy is complete in Spanish", () => {
     const source = read(file);
     for (const [, text] of source.matchAll(/"((?:[^"\\]|\\.)*)"/g)) {
       const value = text.replace(/\s+/g, " ").trim();
-      if (/^[A-Z]/.test(value) && /[a-z] [a-z]/i.test(value) && !value.startsWith("CNT-")) english.add(value);
+      if (
+        /^[A-Z]/.test(value) &&
+        /[a-z] [a-z]/i.test(value) &&
+        !/^(CNT|APT|PED|TRF)-/.test(value) &&
+        value !== "Laura Méndez"
+      )
+        english.add(value);
     }
     for (const [, text] of source.matchAll(/Heading id="[^"]+">([^<]+)</g)) english.add(text.trim());
   }
