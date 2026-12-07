@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   setRequestLocale(locale);
   return createPageMetadata({
-    title: "Superspace Intelligence — The more your business knows, the less your AI has to guess",
+    title: "Intelligence — The more your business knows, the less your AI has to guess",
     description:
       "Superspace Intelligence grounds AI in your operation’s shared context: its records, rules, states, permissions and history. See the research behind the approach and what it could mean for reliability and inference cost.",
     path: "/intelligence",
