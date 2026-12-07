@@ -5,6 +5,7 @@ const routes = [
   "/",
   "/product",
   "/capabilities",
+  "/intelligence",
   "/how-it-works",
   "/company",
   "/manifesto",
