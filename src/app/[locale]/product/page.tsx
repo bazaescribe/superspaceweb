@@ -3,7 +3,8 @@ import "../../editorial.css";
 import { setRequestLocale } from "next-intl/server";
 import { useCopy } from "@/i18n/copy";
 import { EditorialCarousel } from "@/components/editorial/editorial-carousel";
-import { IsometricStack, kukulkanStack, managedPlatform } from "@/components/editorial/isometric-stack";
+import { IsometricStack, managedPlatform } from "@/components/editorial/isometric-stack";
+import { KukulkanStack } from "@/components/editorial/kukulkan-stack";
 import {
   EditorialTile,
   FeatureGrid,
@@ -78,7 +79,7 @@ function ProductPage() {
             </div>
           ))}
           <div className={sections.diagram}>
-            <IsometricStack boxes={kukulkanStack} unit={72} label="Kukulkan architecture layers" stroke="#1a1a1a" />
+            <KukulkanStack />
           </div>
         </div>
       </Section>

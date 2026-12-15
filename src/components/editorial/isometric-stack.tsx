@@ -21,7 +21,7 @@ const ink = (hex: string) => {
 const SIN = 0.5;
 
 /**
- * Isometric layer diagram shared by the managed-platform and Kukulkan figures.
+ * Isometric layer diagram for the managed-platform figure.
  * The layers are data; the semantic order is announced as a list for assistive
  * technology, and the drawing itself is decorative.
  */
@@ -143,16 +143,4 @@ export const managedPlatform: IsoBox[] = [
   { label: "Security", x: [0.15, 1.15], y: [0.2, 3.6], z: [2.3, 2.95], color: "#7a00ff", labelFace: "right" },
   { label: "Performance", x: [1.45, 2.45], y: [0.2, 3.6], z: [2.3, 2.95], color: "#ff003c", labelFace: "right" },
   { label: "Improvements", x: [2.75, 3.75], y: [0.2, 3.6], z: [2.3, 2.95], color: "#33c400", labelFace: "right" },
-];
-
-/** Product · 04 / Architecture and Kukulkan (68:1525). */
-export const kukulkanStack: IsoBox[] = [
-  { label: "Your business model", x: [0, 4], y: [0, 4], z: [0, 1.5], color: "#e5149a" },
-  { label: "Kukulkan", x: [0, 4], y: [0, 4], z: [1.5, 2.05], color: "#1f1f1f" },
-  { label: "Capabilities", x: [0, 4], y: [0, 4], z: [2.05, 2.6], color: "#1f1f1f" },
-  { label: "Rules and actions", x: [0, 4], y: [0, 4], z: [2.6, 3.15], color: "#1f1f1f" },
-  { label: "Automation", x: [0.3, 1.95], y: [0.3, 1.95], z: [3.15, 4.3], color: "#0a8cf0", labelFace: "right" },
-  { label: "Intelligence", x: [2.05, 3.7], y: [0.3, 1.95], z: [3.15, 4.3], color: "#d4f053", labelFace: "right" },
-  { label: "Workspaces", x: [0.3, 1.95], y: [2.05, 3.7], z: [3.15, 4.3], color: "#96f2c8", labelFace: "right" },
-  { label: "Integrations", x: [2.05, 3.7], y: [2.05, 3.7], z: [3.15, 4.3], color: "#ff5414", labelFace: "right" },
 ];
