@@ -3,8 +3,8 @@ import "../../editorial.css";
 import { setRequestLocale } from "next-intl/server";
 import { useCopy } from "@/i18n/copy";
 import { EditorialCarousel } from "@/components/editorial/editorial-carousel";
-import { IsometricStack, managedPlatform } from "@/components/editorial/isometric-stack";
 import { KukulkanStack } from "@/components/editorial/kukulkan-stack";
+import { ManagedStack } from "@/components/editorial/managed-stack";
 import {
   EditorialTile,
   FeatureGrid,
@@ -28,6 +28,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     path: "/product",
   });
 }
+
+/** Which diagram layer each managed-platform point describes, in point order. */
+const MANAGED_LAYERS = ["updates", "infrastructure", "platform"] as const;
 
 function ProductPage() {
   const copy = useCopy();
@@ -56,15 +59,15 @@ function ProductPage() {
         <SectionHeading id="managed-title" title={managed.title} text={managed.text} spacing="lg" />
         <div className={sections.managed}>
           <ul className={sections.points}>
-            {managed.points.map((point) => (
-              <li key={point.title}>
+            {managed.points.map((point, index) => (
+              <li key={point.title} data-layer={MANAGED_LAYERS[index]}>
                 <h3>{copy(point.title)}</h3>
                 <p>{copy(point.text)}</p>
               </li>
             ))}
           </ul>
           <div className={sections.diagram}>
-            <IsometricStack boxes={managedPlatform} unit={92} label="Platform layers" stroke="#ffffff" />
+            <ManagedStack />
           </div>
         </div>
       </Section>

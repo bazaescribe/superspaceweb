@@ -126,9 +126,59 @@
   }
 }
 
+/*
+ * Desktop: each managed-platform point pulls its layers out of the column,
+ * toward the copy on the left, within their own plane (no lift).
+ */
+@media (hover: hover) and (min-width: 861px) {
+  .managed [data-group] {
+    transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .managed .points li {
+    transition: opacity 240ms ease;
+  }
+
+  .managed [data-bar="performance"] {
+    transition-delay: 40ms;
+  }
+
+  .managed [data-bar="improvements"] {
+    transition-delay: 80ms;
+  }
+
+  /* Always up to date: the three bars slide out along their length. */
+  .managed:has([data-layer="updates"]:hover, [data-group="updates"]:hover) [data-group="updates"] {
+    transform: translate(-20px, 11.5px);
+  }
+
+  /* Built to evolve: the platform slab slides out. */
+  .managed:has([data-layer="platform"]:hover, [data-group="platform"]:hover) [data-group="platform"] {
+    transform: translate(-20px, 11.5px);
+  }
+
+  /* Infrastructure taken care of: the base slides out. */
+  .managed:has([data-layer="infrastructure"]:hover, [data-group="infrastructure"]:hover) [data-group="infrastructure"] {
+    transform: translate(-20px, 11.5px);
+  }
+
+  .managed:has([data-layer]:hover, [data-group]:hover) .points li {
+    opacity: 0.45;
+  }
+  .managed:has([data-layer="updates"]:hover, [data-group="updates"]:hover) .points li[data-layer="updates"],
+  .managed:has([data-layer="platform"]:hover, [data-group="platform"]:hover) .points li[data-layer="platform"],
+  .managed:has([data-layer="infrastructure"]:hover, [data-group="infrastructure"]:hover)
+    .points
+    li[data-layer="infrastructure"] {
+    opacity: 1;
+  }
+}
+
 @media (hover: hover) and (min-width: 861px) and (prefers-reduced-motion: reduce) {
   .kukulkan [data-group],
-  .annotation {
+  .managed [data-group],
+  .annotation,
+  .managed .points li {
     transition: none;
   }
 }
