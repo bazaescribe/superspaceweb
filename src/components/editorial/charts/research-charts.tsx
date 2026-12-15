@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState, type CSSProperties } from "react";
 import { curveMonotoneX } from "@visx/curve";
 import { LinePath } from "@visx/shape";
 import { useCopy } from "@/i18n/copy";
@@ -14,9 +14,9 @@ import {
   seriesLabels,
   taskReliability,
 } from "@/lib/editorial/research";
-import { Bars, ChartFigure, Legend, Tabs, chartStyles as styles, seriesColor, useChartWidth } from "./primitives";
+import { Bars, ChartFigure, Legend, Tabs, chartStyles as styles, seriesColor, useChartPlot } from "./primitives";
 
-const margin = { top: 16, right: 24, bottom: 56, left: 56 };
+const margin = { top: 28, right: 24, bottom: 56, left: 56 };
 const scale = (domain: [number, number], range: [number, number]) => (value: number) =>
   range[0] + ((value - domain[0]) / (domain[1] - domain[0])) * (range[1] - range[0]);
 const compact = (value: number) => (value === 0 ? "0" : value >= 1000 ? `${value / 1000}k` : String(value));
@@ -25,7 +25,8 @@ const usd = (value: number) => `$${Math.round(value).toLocaleString("en-US")}`;
 /** Accuracy against cost, with the efficiency frontier drawn through non-dominated points. */
 export function FrontierChart() {
   const copy = useCopy();
-  const [ref, width] = useChartWidth();
+  const { ref, width, entrance } = useChartPlot();
+  const revealId = useId();
   const height = 300;
   const innerRight = width - margin.right;
   const x = scale([frontier.x.min, frontier.x.max], [margin.left, innerRight]);
@@ -34,8 +35,7 @@ export function FrontierChart() {
   const edge = paretoFrontier(all);
   const last = edge[edge.length - 1];
   // Past the last non-dominated point the frontier stays flat: no configuration improves on it.
-  const frontierPath = [...edge, { x: frontier.x.max * 0.95, y: last.y }];
-  const labelPoint = frontierPath[Math.floor(frontierPath.length / 2)];
+  const frontierPath = [...edge, { x: frontier.x.max, y: last.y }];
   const summary = frontier.series
     .map((s) => `${copy(seriesLabels[s.key])}: ${s.points.map((p) => `$${p.x}, ${p.y}%`).join("; ")}`)
     .join(". ");
@@ -48,7 +48,7 @@ export function FrontierChart() {
       note={frontier.note}
       legend={<Legend series={frontier.series.map((s) => s.key)} />}
     >
-      <div ref={ref} className={styles.plot}>
+      <div ref={ref} className={styles.plot} data-entrance={entrance}>
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${copy(frontier.title)} ${summary}`}>
           {frontier.y.ticks.map((tick) => (
             <g key={tick}>
@@ -66,22 +66,37 @@ export function FrontierChart() {
           <text className={styles.axisLabel} x={(margin.left + innerRight) / 2} y={height - 8} textAnchor="middle">
             {copy(frontier.x.label)}
           </text>
-          <LinePath
-            data={frontierPath}
-            x={(p) => x(p.x)}
-            y={(p) => y(p.y)}
-            curve={curveMonotoneX}
-            stroke={seriesColor("superspace")}
-            strokeWidth={1}
-            strokeDasharray="2 3"
-            fill="none"
-          />
-          <text className={styles.annotation} x={x(labelPoint.x) + 80} y={y(labelPoint.y) - 10}>
+          <PlotReveal id={revealId} right={innerRight} height={height} />
+          <g clipPath={"url(#" + revealId + ")"}>
+            <LinePath
+              data={frontierPath}
+              x={(p) => x(p.x)}
+              y={(p) => y(p.y)}
+              curve={curveMonotoneX}
+              stroke={seriesColor("superspace")}
+              strokeWidth={1.5}
+              strokeDasharray="3 4"
+              fill="none"
+            />
+          </g>
+          <text className={styles.annotation} x={innerRight} y={y(last.y) - 10} textAnchor="end">
             {copy(frontier.frontierLabel)}
           </text>
           {frontier.series.map((s) =>
             s.points.map((p) => (
-              <circle key={`${s.key}-${p.x}`} cx={x(p.x)} cy={y(p.y)} r={4} fill={seriesColor(s.key)} />
+              <circle
+                key={s.key + "-" + p.x}
+                className={styles.point}
+                style={{ "--point-delay": Math.round((p.x / frontier.x.max) * 240) + "ms" } as CSSProperties}
+                cx={x(p.x)}
+                cy={y(p.y)}
+                r={4}
+                fill={seriesColor(s.key)}
+              >
+                <title>
+                  {copy(seriesLabels[s.key])} · {"$" + p.x.toFixed(2)} · {p.y}%
+                </title>
+              </circle>
             )),
           )}
         </svg>
@@ -89,6 +104,21 @@ export function FrontierChart() {
     </ChartFigure>
   );
 }
+
+/** Reveal marks from left to right while keeping plotted values in place. */
+function PlotReveal({ id, right, height }: { id: string; right: number; height: number }) {
+  return (
+    <defs>
+      <clipPath id={id}>
+        <rect className={styles.revealWindow} x={margin.left - 5} width={right - margin.left + 10} height={height} />
+      </clipPath>
+    </defs>
+  );
+}
+
+// A shared dollar scale keeps widths comparable when the task-volume tab changes.
+const scenarioMax = scenarioTotals(Math.max(...inferenceScenario.volumes)).max;
+const percent = (value: number) => String(value) + "%";
 
 /** Monthly spend by approach for a selectable task volume. */
 export function InferenceScenarioChart() {
@@ -111,7 +141,8 @@ export function InferenceScenarioChart() {
       />
       <div role="tabpanel" aria-live="polite">
         <Bars
-          max={totals.max}
+          max={scenarioMax}
+          formatScale={usd}
           rows={totals.rows.map((row) => ({ series: row.key, value: row.total, display: usd(row.total) }))}
         />
         <dl className={styles.metrics}>
@@ -132,14 +163,22 @@ export function InferenceScenarioChart() {
 /** Input tokens per task as the number of objects grows. */
 export function ContextScaleChart() {
   const copy = useCopy();
-  const [ref, width] = useChartWidth();
+  const { ref, width, entrance } = useChartPlot();
+  const revealId = useId();
   const height = 300;
   const innerRight = width - margin.right;
   const categories = contextScale.x.categories;
-  const x = (index: number) => margin.left + (index / (categories.length - 1)) * (innerRight - margin.left);
+  const logX = scale(
+    [Math.log10(categories[0]), Math.log10(categories[categories.length - 1])],
+    [margin.left, innerRight],
+  );
+  const x = (objects: number) => logX(Math.log10(objects));
   const y = scale([contextScale.y.min, contextScale.y.max], [height - margin.bottom, margin.top]);
   const summary = contextScale.series
-    .map((s) => `${copy(seriesLabels[s.key])}: ${s.values.map(compact).join(", ")}`)
+    .map(
+      (s) =>
+        `${copy(seriesLabels[s.key])}: ${s.values.map((value, index) => compact(categories[index]) + " → " + compact(value)).join(", ")}`,
+    )
     .join(". ");
   return (
     <ChartFigure
@@ -149,7 +188,7 @@ export function ContextScaleChart() {
       note={contextScale.note}
       legend={<Legend series={contextScale.series.map((s) => s.key)} />}
     >
-      <div ref={ref} className={styles.plot}>
+      <div ref={ref} className={styles.plot} data-entrance={entrance}>
         <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={`${copy(contextScale.caption)}. ${summary}`}>
           {contextScale.y.ticks.map((tick) => (
             <g key={tick}>
@@ -159,11 +198,11 @@ export function ContextScaleChart() {
               </text>
             </g>
           ))}
-          {categories.map((category, index) => (
+          {categories.map((category) => (
             <text
               key={category}
               className={styles.tick}
-              x={x(index)}
+              x={x(category)}
               y={height - margin.bottom + 20}
               textAnchor="middle"
             >
@@ -173,17 +212,37 @@ export function ContextScaleChart() {
           <text className={styles.axisLabel} x={(margin.left + innerRight) / 2} y={height - 8} textAnchor="middle">
             {copy(contextScale.x.label)}
           </text>
-          {contextScale.series.map((s) => (
-            <LinePath
-              key={s.key}
-              data={s.values.map((value, index) => ({ index, value }))}
-              x={(p) => x(p.index)}
-              y={(p) => y(p.value)}
-              stroke={seriesColor(s.key)}
-              strokeWidth={2}
-              fill="none"
-            />
-          ))}
+          <PlotReveal id={revealId} right={innerRight} height={height} />
+          <g clipPath={"url(#" + revealId + ")"}>
+            {contextScale.series.map((s) => (
+              <g key={s.key}>
+                <LinePath
+                  data={s.values.map((value, index) => ({ objects: categories[index], value }))}
+                  x={(p) => x(p.objects)}
+                  y={(p) => y(p.value)}
+                  stroke={seriesColor(s.key)}
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  fill="none"
+                />
+                {s.values.map((value, index) => (
+                  <circle
+                    key={categories[index]}
+                    cx={x(categories[index])}
+                    cy={y(value)}
+                    r={2.75}
+                    fill={seriesColor(s.key)}
+                    className={styles.sample}
+                  >
+                    <title>
+                      {copy(seriesLabels[s.key])} · {compact(categories[index])} → {compact(value)}
+                    </title>
+                  </circle>
+                ))}
+              </g>
+            ))}
+          </g>
         </svg>
       </div>
     </ChartFigure>
@@ -205,6 +264,7 @@ export function TaskReliabilityChart() {
       <div role="tabpanel" aria-live="polite">
         <Bars
           max={100}
+          formatScale={percent}
           rows={[
             { series: "tools", value: current.tools, display: `${current.tools}%` },
             { series: "superspace", value: current.superspace, display: `${current.superspace}%` },

@@ -9,6 +9,7 @@ import {
   InferenceScenarioChart,
   TaskReliabilityChart,
 } from "@/components/editorial/charts/research-charts";
+import { ValidationPreview, InventoryPreview } from "@/components/editorial/editorial-preview";
 import { EditorialCarousel } from "@/components/editorial/editorial-carousel";
 import {
   EditorialTile,
@@ -96,9 +97,21 @@ function IntelligencePage() {
       <Section id="practice">
         <SectionHeading id="practice-title" title={page.practice.title} text={page.practice.text} />
         <EditorialCarousel label="Intelligence in practice" tileWidth={600} tileHeight={400}>
-          {page.practice.items.map((item) => (
-            <EditorialTile key={item.title} item={item} sizes="(max-width: 560px) 84vw, 600px" />
-          ))}
+          {page.practice.items.map((item, index) =>
+            "media" in item && item.media ? (
+              <EditorialTile
+                key={item.title}
+                item={{ ...item, media: item.media }}
+                sizes="(max-width: 560px) 84vw, 600px"
+              />
+            ) : (
+              <EditorialTile
+                key={item.title}
+                item={item}
+                visual={index === 2 ? <ValidationPreview /> : <InventoryPreview />}
+              />
+            ),
+          )}
         </EditorialCarousel>
       </Section>
 

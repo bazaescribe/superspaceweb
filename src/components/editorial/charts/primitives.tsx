@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useScrollEntrance } from "@/hooks/use-scroll-entrance";
 import { useCopy } from "@/i18n/copy";
 import { seriesLabels, type Provenance, type SeriesKey } from "@/lib/editorial/research";
 import { Wordmark } from "../wordmark";
@@ -9,17 +10,18 @@ import styles from "./chart.module.css";
 export const seriesColor = (key: SeriesKey) => `var(--chart-${key})`;
 
 /** Measures the plot so SVG text stays at its design size instead of scaling with a viewBox. */
-export function useChartWidth(initial = 1280) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [width, setWidth] = useState(initial);
+export function useChartPlot() {
+  const { ref, entered, reducedMotion } = useScrollEntrance();
+  const [width, setWidth] = useState<number | null>(null);
   useEffect(() => {
     const element = ref.current;
     if (!element) return;
     const observer = new ResizeObserver(([entry]) => setWidth(Math.round(entry.contentRect.width)));
     observer.observe(element);
     return () => observer.disconnect();
-  }, []);
-  return [ref, width] as const;
+  }, [ref]);
+  const entrance = reducedMotion || width === null ? undefined : entered ? "entered" : "pending";
+  return { ref, width: width ?? 1280, entrance };
 }
 
 export function ChartFigure({
@@ -124,36 +126,46 @@ export function Tabs<T extends string | number>({
 export function Bars({
   rows,
   max,
+  formatScale,
 }: {
   rows: readonly { series: SeriesKey; value: number; display: string }[];
   max: number;
+  formatScale: (value: number) => string;
 }) {
   const copy = useCopy();
+  const { ref, entered } = useScrollEntrance<HTMLUListElement>();
   return (
-    <ul className={styles.bars}>
-      {rows.map((row) => (
-        <li className={styles.bar} key={row.series}>
-          <span>
-            <SeriesName series={row.series} />
-          </span>
-          <span>{row.display}</span>
-          <span
-            className={styles.track}
-            role="meter"
-            aria-label={copy(seriesLabels[row.series])}
-            aria-valuemin={0}
-            aria-valuemax={max}
-            aria-valuenow={row.value}
-            aria-valuetext={row.display}
-          >
+    <>
+      <ul ref={ref} className={styles.bars} data-entered={entered}>
+        {rows.map((row) => (
+          <li className={styles.bar} key={row.series}>
+            <span>
+              <SeriesName series={row.series} />
+            </span>
+            <span>{row.display}</span>
             <span
-              className={styles.fill}
-              style={{ "--value": `${(row.value / max) * 100}%`, "--swatch": seriesColor(row.series) } as CSSProperties}
-            />
-          </span>
-        </li>
-      ))}
-    </ul>
+              className={styles.track}
+              role="meter"
+              aria-label={copy(seriesLabels[row.series])}
+              aria-valuemin={0}
+              aria-valuemax={max}
+              aria-valuenow={row.value}
+              aria-valuetext={row.display}
+            >
+              <span
+                className={styles.fill}
+                style={{ "--fraction": row.value / max, "--swatch": seriesColor(row.series) } as CSSProperties}
+              />
+            </span>
+          </li>
+        ))}
+      </ul>
+      <div className={styles.barScale} aria-hidden="true">
+        {[0, max / 2, max].map((value) => (
+          <span key={value}>{formatScale(value)}</span>
+        ))}
+      </div>
+    </>
   );
 }
 

@@ -36,6 +36,7 @@ function PricingPage() {
           label="Plans"
           tileWidth={360}
           tileHeight={510}
+          staggerEntrance
           trailing={<TextLink href="/product">Explore the platform</TextLink>}
         >
           {plans.map((plan) => (

@@ -54,7 +54,7 @@ export const frontier = {
       ],
     },
   ],
-  note: "Hypothetical configurations. The frontier is calculated from non-dominated points; results are not measured.",
+  note: "Hypothetical configurations. The dashed curve connects the most efficient illustrated points as a visual guide.",
 };
 
 /** Points no other point beats on both cost (lower) and accuracy (higher), cheapest first. */
@@ -98,7 +98,7 @@ export const contextScale = {
   title: "More operations. Less noise.",
   caption: "Input tokens per operational task",
   provenance: "Simulated data" as Provenance,
-  x: { label: "Number of objects in the organization", categories: [100, 500, 1_000, 5_000, 10_000] },
+  x: { label: "Number of objects in the organization (log scale)", categories: [100, 500, 1_000, 5_000, 10_000] },
   y: { min: 0, max: 100_000, ticks: [0, 25_000, 50_000, 75_000, 100_000] },
   series: [
     { key: "superspace" as const, values: [1_000, 1_100, 1_200, 1_400, 1_500] },

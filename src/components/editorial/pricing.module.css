@@ -15,8 +15,7 @@
 }
 
 .plan[data-featured] {
-  /* The Figma card uses a watercolor image; until it is exported, a flat tint marks the featured plan. */
-  background: var(--color-background-secondary);
+  background: var(--color-background-secondary) url("/assets/editorial/previews/grow.webp") center / cover;
 }
 
 .plan :global(.button) {

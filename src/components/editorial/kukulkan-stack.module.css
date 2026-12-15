@@ -9,7 +9,8 @@
   overflow: visible;
 }
 
-.label {
+.labels text {
   font-family: var(--font-body);
   font-weight: 400;
+  letter-spacing: 0;
 }

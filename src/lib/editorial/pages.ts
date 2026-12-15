@@ -1,7 +1,8 @@
 import { media, stories, type MediaSlot } from "./media";
 
 /** One tile in an editorial carousel: a visual with its caption underneath. */
-export type EditorialItem = { title: string; text: string; meta?: string; media: MediaSlot };
+type EditorialCaption = { title: string; text: string; meta?: string };
+export type EditorialItem = EditorialCaption & { media: MediaSlot };
 
 export const home = {
   hero: {
@@ -26,9 +27,8 @@ export const home = {
       {
         title: "Bring your team.",
         text: "Give everyone the context, permissions and tools they need to operate.",
-        media: media.foundationTeam,
       },
-    ] satisfies EditorialItem[],
+    ] satisfies (EditorialCaption & { media?: MediaSlot })[],
   },
   intelligence: {
     title: "AI that operates within your rules.",
@@ -61,9 +61,8 @@ export const home = {
       {
         title: "Turn decisions into actions",
         text: "Execute business actions directly from their operational context.",
-        media: media.actions,
       },
-    ] satisfies EditorialItem[],
+    ] satisfies (EditorialCaption & { media?: MediaSlot })[],
   },
   industries: {
     title: "Software that adapts to how you operate.",
@@ -130,14 +129,12 @@ export const product = {
       {
         title: "Evolve without rebuilding.",
         text: "Extend your operational model as new processes and requirements emerge.",
-        media: media.productEvolve,
       },
       {
         title: "Create the right workspaces.",
         text: "Give every team the views, context and capabilities they need to operate.",
-        media: media.productWorkspaces,
       },
-    ] satisfies EditorialItem[],
+    ] satisfies (EditorialCaption & { media?: MediaSlot })[],
   },
   managed: {
     title: "Software that keeps getting better.",
@@ -228,15 +225,13 @@ export const intelligencePage = {
         title: "Catching mistakes before they propagate.",
         text: "Identify missing information before processes move forward.",
         meta: "Cross-industry",
-        media: media.practiceMistakes,
       },
       {
         title: "Anticipating inventory shortages.",
         text: "Connect inventory, incoming shipments and customer commitments.",
         meta: "Distribution",
-        media: media.practiceInventory,
       },
-    ] satisfies EditorialItem[],
+    ] satisfies (EditorialCaption & { media?: MediaSlot })[],
   },
   governed: {
     title: "Intelligence with boundaries.",

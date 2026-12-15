@@ -116,6 +116,37 @@
   margin: var(--editorial-section-space) 0 0;
 }
 
+figure.heroVisual {
+  position: relative;
+  border-radius: var(--editorial-radius);
+}
+
+figure.heroVisual::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--color-content) 6%, transparent);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  figure.heroVisual {
+    animation: hero-mockup-in 680ms var(--ease-standard);
+  }
+}
+
+@keyframes hero-mockup-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .productShot {
   display: block;
   width: 100%;
@@ -205,13 +236,13 @@
   grid-auto-columns: var(--tile-width);
   grid-auto-flow: column;
   gap: var(--editorial-card-gap);
-  /* The track bleeds to the right edge of the viewport, like the Figma frame. */
-  margin-right: calc(-1 * var(--editorial-gutter));
-  padding-right: var(--editorial-gutter);
+  /* Keep the first and last cards on the content grid while the track spans the viewport. */
+  margin-inline: calc(-1 * var(--editorial-gutter));
+  padding-inline: var(--editorial-gutter);
   overflow-x: auto;
-  overscroll-behavior-x: contain;
+  overscroll-behavior-inline: contain;
   scroll-snap-type: x mandatory;
-  scroll-padding-inline: 0;
+  scroll-padding-inline: var(--editorial-gutter);
   scrollbar-width: none;
 }
 
@@ -220,6 +251,7 @@
 }
 
 .track > * {
+  min-width: 0;
   scroll-snap-align: start;
 }
 
@@ -227,9 +259,38 @@
   aspect-ratio: var(--tile-ratio);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .track[data-stagger-entrance] > * {
+    animation: carousel-card-in 550ms var(--ease-standard) backwards;
+  }
+
+  .track[data-stagger-entrance] > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  .track[data-stagger-entrance] > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+
+  .track[data-stagger-entrance] > :nth-child(4) {
+    animation-delay: 240ms;
+  }
+}
+
+@keyframes carousel-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .track:focus-visible {
   outline: 2px solid var(--color-content);
-  outline-offset: 4px;
+  outline-offset: -2px;
 }
 
 .controls {
@@ -507,7 +568,6 @@ a.card:focus-visible {
   /* Intentional crop: keep the product's navigation and primary content legible on phones. */
   figure.heroVisual {
     overflow: hidden;
-    border-radius: var(--editorial-radius);
     box-shadow: var(--editorial-shadow);
   }
   figure.heroVisual .productShot {
@@ -542,4 +602,18 @@ a.card:focus-visible {
   .track {
     scroll-behavior: auto;
   }
+}
+
+@media (min-width: 861px) {
+  :global(.home-editorial) .pair {
+    grid-template-columns: minmax(0, 845.333fr) minmax(0, 410.667fr);
+  }
+}
+
+:global(.home-editorial) .pair .media {
+  border-radius: var(--editorial-radius-lg);
+}
+
+:global(.home-editorial) .article {
+  gap: 12px;
 }

@@ -1,0 +1,13 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="32" height="24" viewBox="0 0 32 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<foreignObject x="-16" y="-16" width="64" height="56"><div xmlns="http://www.w3.org/1999/xhtml" style="backdrop-filter:blur(8px);clip-path:url(#bgblur_0_0_6_clip_path);height:100%;width:100%"></div></foreignObject><g id="tag" data-figma-bg-blur-radius="16">
+<path d="M0 12C0 5.37258 5.37258 0 12 0H20C26.6274 0 32 5.37258 32 12V12C32 18.6274 26.6274 24 20 24H12C5.37258 24 0 18.6274 0 12V12Z" fill="white" fill-opacity="0.08"/>
+<g id="Frame">
+<path id="Vector" d="M13 9L13.8177 9.70479C14.1615 10.0011 14.3333 10.1492 14.3333 10.3333C14.3333 10.5174 14.1615 10.6656 13.8177 10.9619L13 11.6667" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M15.6667 12.3333H18.3333" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M16 18C18.4998 18 19.7497 18 20.6259 17.3634C20.9089 17.1578 21.1578 16.9089 21.3634 16.6259C22 15.7497 22 14.4998 22 12C22 9.50018 22 8.25027 21.3634 7.37405C21.1578 7.09107 20.9089 6.84221 20.6259 6.63661C19.7497 6 18.4998 6 16 6C13.5002 6 12.2503 6 11.374 6.63661C11.0911 6.84221 10.8422 7.09107 10.6366 7.37405C10 8.25027 10 9.50018 10 12C10 14.4998 10 15.7497 10.6366 16.6259C10.8422 16.9089 11.0911 17.1578 11.374 17.3634C12.2503 18 13.5002 18 16 18Z" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+</g>
+</g>
+<defs>
+<clipPath id="bgblur_0_0_6_clip_path" transform="translate(16 16)"><path d="M0 12C0 5.37258 5.37258 0 12 0H20C26.6274 0 32 5.37258 32 12V12C32 18.6274 26.6274 24 20 24H12C5.37258 24 0 18.6274 0 12V12Z"/>
+</clipPath></defs>
+</svg>

@@ -62,7 +62,6 @@ const navigation = [
   { href: "/product", label: "Platform" },
   { href: "/intelligence", label: "Intelligence" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/engineering-blog", label: "Now" },
 ] as const;
 
 const mobileNavigation = [{ href: "/", label: "Home" }, ...navigation] as const;

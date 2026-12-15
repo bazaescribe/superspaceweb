@@ -1,0 +1,180 @@
+.scene {
+  container-type: inline-size;
+  border-radius: var(--editorial-radius-lg);
+}
+
+.scene .backdrop {
+  object-fit: cover;
+}
+
+.panel.panel {
+  position: absolute;
+  color: var(--color-content-dark);
+  background: var(--editorial-dark-canvas);
+  border-color: var(--editorial-dark-border);
+  border-radius: 12px;
+  box-shadow: 0 16px 24px rgb(0 0 0 / 24%);
+}
+
+.scene .team {
+  top: 14%;
+  left: 18.1667%;
+  width: 63.6667%;
+}
+
+.scene .decisions {
+  top: 11.1111%;
+  left: 16.6667%;
+  width: 400px;
+  padding: min(32px, 5cqw);
+}
+
+.scene .icon {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  flex: none;
+}
+
+.toolbar,
+.profile,
+.previewTabs,
+.meta,
+.fields dd,
+.routes li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar,
+.profile,
+.previewTabs,
+.team > .fields,
+.teamProperties {
+  padding: 10px min(20px, 3.33cqw);
+}
+
+.toolbar,
+.previewTabs {
+  border-bottom: 1px solid var(--editorial-dark-border);
+}
+
+.toolbar > span,
+.profile > span {
+  margin-left: auto;
+  display: flex;
+  gap: 8px;
+}
+
+.profile .portrait {
+  width: min(48px, 8cqw);
+  aspect-ratio: 1;
+  height: auto;
+  border-radius: 50%;
+}
+
+.profile strong,
+.profile small,
+.proposal small {
+  display: block;
+}
+
+.profile small,
+.previewTabs,
+.fields dt,
+.meta,
+.proposal small {
+  color: rgb(255 255 255 / 70%);
+}
+
+.fields,
+.fields dd {
+  margin: 0;
+}
+
+.fields > div {
+  display: grid;
+  grid-template-columns: 30% minmax(0, 1fr);
+  align-items: center;
+  min-height: 22px;
+}
+
+.teamProperties {
+  border-top: 1px solid var(--editorial-dark-border);
+}
+
+.decisionTitle {
+  display: block;
+  margin-bottom: 12px;
+  font: 700 24px/1.2 var(--font-heading);
+}
+
+.decisions p {
+  margin-block: 8px;
+}
+
+.proposal {
+  display: flex;
+  gap: 8px;
+  margin-top: 32px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgb(255 255 255 / 8%);
+}
+
+.routes {
+  display: grid;
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.models.models {
+  border-radius: var(--editorial-radius-lg);
+  background: var(--color-interactive-default);
+}
+
+.provider {
+  position: absolute;
+  width: 23.36%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.provider img {
+  width: calc(100% - 2 * var(--provider-inset));
+  height: calc(100% - 2 * var(--provider-inset));
+  object-fit: contain;
+}
+
+@container (max-width: 400px) {
+  .scene .team {
+    left: 12%;
+    width: 76%;
+  }
+  .team .toolbar,
+  .team .profile,
+  .team .previewTabs,
+  .team > .fields {
+    padding-block: 6px;
+  }
+  .team .previewTabs {
+    gap: 4px;
+    font-size: 10px;
+  }
+  .scene .decisions {
+    left: 10%;
+    width: 86%;
+  }
+  .decisionTitle {
+    font-size: 18px;
+  }
+  .proposal {
+    margin-top: 16px;
+  }
+}

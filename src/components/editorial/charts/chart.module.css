@@ -17,7 +17,7 @@
 
 .caption {
   margin: 0;
-  color: var(--color-content-tertiary);
+  color: var(--color-content-secondary);
   font: 400 0.6875rem/1rem var(--font-body);
 }
 
@@ -81,8 +81,59 @@
 
 .note {
   margin: 0;
-  color: var(--color-content-tertiary);
+  color: var(--color-content-secondary);
   font: 400 0.6875rem/1rem var(--font-body);
+}
+
+/* Axes and disclosures stay visible while the data marks enter. */
+.revealWindow {
+  transform-box: fill-box;
+  transform-origin: left center;
+}
+
+.sample {
+  stroke: var(--color-background);
+  stroke-width: 1px;
+}
+
+@keyframes revealPlot {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes revealMark {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plot[data-entrance="pending"] .revealWindow {
+    transform: scaleX(0);
+  }
+
+  .plot[data-entrance="pending"] :is(.point, .annotation) {
+    opacity: 0;
+  }
+
+  .plot[data-entrance="entered"] .revealWindow {
+    animation: revealPlot 740ms cubic-bezier(0.32, 0.75, 0.28, 1) both;
+  }
+
+  .plot[data-entrance="entered"] .point {
+    animation: revealMark 260ms ease-out var(--point-delay, 0ms) both;
+  }
+
+  .plot[data-entrance="entered"] .annotation {
+    animation: revealMark 240ms ease-out 420ms both;
+  }
 }
 
 /* ---- Bar comparisons ---- */
@@ -147,11 +198,51 @@
 
 .fill {
   display: block;
-  width: var(--value);
+  width: 100%;
   height: 100%;
   border-radius: inherit;
   background: var(--swatch);
-  transition: width 480ms cubic-bezier(0.22, 0.86, 0.24, 1);
+  transform: scaleX(var(--fraction));
+  transform-origin: left center;
+  transition: transform 420ms cubic-bezier(0.22, 0.75, 0.25, 1);
+}
+
+.barScale {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 8px;
+  color: var(--color-content-secondary);
+  font: 400 0.6875rem/1rem var(--font-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.bar > span:nth-child(2) {
+  font-variant-numeric: tabular-nums;
+}
+
+@keyframes revealBarRow {
+  from {
+    opacity: 0.45;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .bars[data-entered="true"] .bar {
+    animation: revealBarRow 360ms ease-out both;
+  }
+
+  .bars[data-entered="true"] .bar:nth-child(2) {
+    animation-delay: 45ms;
+  }
+
+  .bars[data-entered="true"] .bar:nth-child(3) {
+    animation-delay: 90ms;
+  }
 }
 
 .metrics {

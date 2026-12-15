@@ -13,7 +13,7 @@ export type Plan = {
   priceDetail: string;
   deployment: string;
   limits: string[];
-  /** Highlighted card. Its background image is still a missing asset. */
+  /** Highlighted card with the Grow plan artwork. */
   featured?: boolean;
 };
 

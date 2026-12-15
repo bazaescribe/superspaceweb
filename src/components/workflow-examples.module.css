@@ -381,3 +381,23 @@
   background: var(--color-content);
   color: var(--color-background);
 }
+
+.viewport[data-editorial] {
+  border-radius: 16px;
+  background: #03020b;
+}
+
+.editorialBackdrop {
+  object-fit: cover;
+}
+
+.viewport[data-editorial] .intro h3 {
+  max-width: 680px;
+  margin-bottom: 24px;
+  font-size: clamp(24px, 2.6vw, 32px);
+}
+
+.editorialDetail {
+  color: var(--color-content-secondary);
+  font-size: 14px;
+}

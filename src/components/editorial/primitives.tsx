@@ -17,10 +17,14 @@ import styles from "./editorial.module.css";
 type Title = string | readonly string[];
 
 /** Header, skip link, main landmark and footer shared by every editorial page. */
-export function MarketingLayout({ children }: { children: ReactNode }) {
+export function MarketingLayout({ children, home = false }: { children: ReactNode; home?: boolean }) {
   const copy = useCopy();
   return (
-    <HeaderThemeScope defaultTone="light" data-theme="light" className="site-v2 editorial">
+    <HeaderThemeScope
+      defaultTone="light"
+      data-theme="light"
+      className={home ? "site-v2 editorial home-editorial" : "site-v2 editorial"}
+    >
       <a className="skip-link" href="#main-content">
         {copy("Skip to content")}
       </a>
@@ -28,7 +32,7 @@ export function MarketingLayout({ children }: { children: ReactNode }) {
       <main id="main-content" className={styles.page}>
         {children}
       </main>
-      <Footer cta={null} />
+      <Footer cta={null} compact />
     </HeaderThemeScope>
   );
 }
@@ -141,16 +145,27 @@ export function PageHero({
         </div>
         {media && (
           <figure className={styles.heroVisual}>
-            <Image
-              className={styles.productShot}
-              src={media.src}
-              width={media.width}
-              height={media.height}
-              alt={copy(media.alt)}
-              sizes="(max-width: 1328px) calc(100vw - 48px), 1280px"
-              priority
-              quality={90}
-            />
+            <picture>
+              {media.losslessSources && (
+                <source
+                  type="image/webp"
+                  srcSet={media.losslessSources.map(({ src, width }) => `${src} ${width}w`).join(", ")}
+                  sizes="(max-width: 560px) calc(200vw - 80px), (max-width: 1344px) calc(100vw - 64px), 1280px"
+                />
+              )}
+              <Image
+                className={styles.productShot}
+                src={media.src}
+                width={media.width}
+                height={media.height}
+                alt={copy(media.alt)}
+                sizes={media.losslessSources ? undefined : "(max-width: 1328px) calc(100vw - 48px), 1280px"}
+                unoptimized={Boolean(media.losslessSources)}
+                loading="eager"
+                fetchPriority="high"
+                quality={90}
+              />
+            </picture>
           </figure>
         )}
         {children && <div className={styles.heroVisual}>{children}</div>}
@@ -216,10 +231,19 @@ export function Caption({
 }
 
 /** A visual with its caption outside the surface. */
-export function EditorialTile({ item, sizes, visual }: { item: EditorialItem; sizes: string; visual?: ReactNode }) {
+type EditorialTileProps =
+  | { item: EditorialItem; sizes: string; visual?: ReactNode }
+  | { item: Omit<EditorialItem, "media">; sizes?: string; visual: ReactNode };
+
+export function EditorialTile(props: EditorialTileProps) {
+  const { item } = props;
   return (
     <figure className={styles.tile}>
-      {visual ?? <MediaFrame media={item.media} sizes={sizes} />}
+      {props.visual === undefined && "media" in props.item ? (
+        <MediaFrame media={props.item.media} sizes={props.sizes ?? "100vw"} />
+      ) : (
+        props.visual
+      )}
       <figcaption>
         <Caption title={item.title} text={item.text} meta={item.meta} />
       </figcaption>

@@ -13,10 +13,15 @@ const nextConfig: NextConfig = {
       ["offering", "capabilities"],
       ["solutions", "capabilities"],
     ];
-    return moved.flatMap(([from, to]) => [
+    const relocated = moved.flatMap(([from, to]) => [
       { source: `/${from}`, destination: `/${to}`, permanent: true },
       { source: `/:locale(en|es)/${from}`, destination: `/:locale/${to}`, permanent: true },
     ]);
+    return [
+      ...relocated,
+      { source: "/engineering-blog", destination: "/", permanent: false },
+      { source: "/:locale(en|es)/engineering-blog", destination: "/:locale", permanent: false },
+    ];
   },
 };
 

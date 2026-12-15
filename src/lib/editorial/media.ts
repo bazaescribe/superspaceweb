@@ -11,6 +11,8 @@ export type EditorialMedia = {
   width: number;
   height: number;
   alt: string;
+  /** Lossless variants for screenshots whose fine UI text needs exact pixels. */
+  losslessSources?: readonly { src: string; width: number }[];
   /** Figma node the asset was exported from. */
   figma: string;
   scale: number;
@@ -25,30 +27,35 @@ export const isMissing = (media: MediaSlot): media is MissingMedia => "missing" 
 
 const asset = (name: string) => `/assets/editorial/${name}.png`;
 
+const losslessHero = (name: string) =>
+  [1280, 2560, 3840].map((width) => ({ src: `/assets/editorial/${name}-${width}.webp`, width }));
+
 export const media = {
   homeHero: {
-    src: asset("home-hero"),
-    width: 970,
-    height: 630,
+    src: "/assets/editorial/home/participations.png",
+    width: 3024,
+    height: 1964,
     alt: "Superspace Launchpad showing the Participations collection, items needing attention and distribution trends",
     figma: "6:11",
-    scale: 0.76,
+    scale: 2.36,
   },
   productHero: {
     src: asset("product-hero"),
-    width: 970,
-    height: 630,
+    losslessSources: losslessHero("product-hero"),
+    width: 4096,
+    height: 2660,
     alt: "Superspace Data workspace showing the Customers collection as a table of 1,248 records",
     figma: "68:541",
-    scale: 0.76,
+    scale: 3.2,
   },
   intelligenceHero: {
     src: asset("intelligence-hero"),
-    width: 970,
-    height: 630,
+    losslessSources: losslessHero("intelligence-hero"),
+    width: 4096,
+    height: 2660,
     alt: "Superspace Intelligence chat reviewing two proposed driver assignments for overdue orders before they are applied",
     figma: "98:631",
-    scale: 0.76,
+    scale: 3.2,
   },
   foundationModel: {
     src: asset("home-foundation-model"),
@@ -65,13 +72,6 @@ export const media = {
     alt: "Automation that assigns a received participation to the dispatch team",
     figma: "6:497",
     scale: 1,
-  },
-  foundationTeam: {
-    missing: true,
-    figma: "6:538",
-    width: 600,
-    height: 400,
-    reason: "Tile extends past the Figma frame; the desktop MCP export is clipped to 148 px.",
   },
   governance: {
     src: asset("home-governance"),
@@ -105,13 +105,6 @@ export const media = {
     figma: "40:255",
     scale: 1,
   },
-  actions: {
-    missing: true,
-    figma: "40:298",
-    width: 480,
-    height: 576,
-    reason: "Tile extends past the Figma frame; the desktop MCP export is clipped to 388 px.",
-  },
   productModel: {
     src: asset("product-model"),
     width: 600,
@@ -127,20 +120,6 @@ export const media = {
     alt: "Release container flow with its conditions and resulting action",
     figma: "68:592",
     scale: 1,
-  },
-  productEvolve: {
-    missing: true,
-    figma: "68:1452",
-    width: 600,
-    height: 400,
-    reason: "Tile extends past the Figma frame; the desktop MCP export is clipped to 148 px.",
-  },
-  productWorkspaces: {
-    missing: true,
-    figma: "68:634",
-    width: 600,
-    height: 400,
-    reason: "Tile sits outside the Figma frame; the desktop MCP export is empty.",
   },
   practiceLogistics: {
     src: asset("practice-logistics"),
@@ -158,27 +137,13 @@ export const media = {
     figma: "103:6872",
     scale: 1,
   },
-  practiceMistakes: {
-    missing: true,
-    figma: "103:6914",
-    width: 600,
-    height: 400,
-    reason: "Tile extends past the Figma frame; the desktop MCP export is clipped to 148 px.",
-  },
-  practiceInventory: {
-    missing: true,
-    figma: "103:7073",
-    width: 600,
-    height: 400,
-    reason: "Tile sits outside the Figma frame; the desktop MCP export is empty.",
-  },
 } satisfies Record<string, MediaSlot>;
 
-export const stories = [1, 2, 3, 4].map((n) => ({
-  src: asset(`story-${n}`),
-  width: 296,
-  height: 296,
+export const stories = ["37:2262", "37:2269", "37:2276", "37:2283"].map((figma, index) => ({
+  src: `/assets/editorial/story-${index + 1}.png`,
+  width: 600,
+  height: 600,
   alt: "",
-  figma: "37:2261",
-  scale: 1,
+  figma,
+  scale: 600 / 296,
 })) satisfies EditorialMedia[];

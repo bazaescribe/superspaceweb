@@ -5,6 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { ArrowLeft02Icon, ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { useCopy } from "@/i18n/copy";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
+import { useScrollEntrance } from "@/hooks/use-scroll-entrance";
 import styles from "./editorial.module.css";
 
 /**
@@ -18,6 +19,7 @@ export function EditorialCarousel({
   tileHeight,
   children,
   trailing,
+  staggerEntrance = false,
 }: {
   label: string;
   tileWidth: number;
@@ -25,10 +27,12 @@ export function EditorialCarousel({
   children: ReactNode;
   /** Right-aligned control row content, such as "Explore the platform". */
   trailing?: ReactNode;
+  staggerEntrance?: boolean;
 }) {
   const copy = useCopy();
   const track = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
+  const entrance = useScrollEntrance();
   const [edges, setEdges] = useState({ start: true, end: false });
 
   const update = useCallback(() => {
@@ -53,10 +57,19 @@ export function EditorialCarousel({
 
   const move = (direction: 1 | -1) => {
     const element = track.current;
-    const tile = element?.firstElementChild as HTMLElement | null;
-    if (!element || !tile) return;
-    const gap = parseFloat(getComputedStyle(element).columnGap) || 0;
-    element.scrollBy({ left: direction * (tile.offsetWidth + gap), behavior: reduceMotion ? "auto" : "smooth" });
+    const firstTile = element?.firstElementChild;
+    if (!element || !firstTile) return;
+
+    const end = element.scrollWidth - element.clientWidth;
+    const firstLeft = firstTile.getBoundingClientRect().left;
+    const stops = Array.from(element.children, (tile) => Math.min(end, tile.getBoundingClientRect().left - firstLeft));
+    const current = element.scrollLeft;
+    const target =
+      direction === 1
+        ? (stops.find((stop) => stop > current + 1) ?? end)
+        : (stops.findLast((stop) => stop < current - 1) ?? 0);
+
+    element.scrollTo({ left: target, behavior: reduceMotion ? "instant" : "smooth" });
   };
 
   const style = {
@@ -66,10 +79,11 @@ export function EditorialCarousel({
   } as CSSProperties;
 
   return (
-    <div className={styles.carousel}>
+    <div className={styles.carousel} ref={staggerEntrance ? entrance.ref : undefined}>
       <div
         ref={track}
         className={styles.track}
+        data-stagger-entrance={staggerEntrance && entrance.entered && !entrance.reducedMotion ? true : undefined}
         style={style}
         role="region"
         aria-roledescription={copy("carousel")}

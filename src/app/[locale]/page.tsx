@@ -16,6 +16,7 @@ import {
   SectionHeading,
   TextLink,
 } from "@/components/editorial/primitives";
+import { DecisionsMedia, ModelMedia, TeamMedia } from "@/components/editorial/home-media";
 import layout from "@/components/editorial/editorial.module.css";
 import { WorkflowExamples } from "@/components/workflow-examples";
 import { createPageMetadata } from "@/i18n/metadata";
@@ -35,7 +36,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 function Home() {
   const { hero, foundation, intelligence, operations, industries, stories } = home;
   return (
-    <MarketingLayout>
+    <MarketingLayout home>
       <PageHero
         id="home-title"
         title={hero.title}
@@ -53,9 +54,17 @@ function Home() {
           tileHeight={400}
           trailing={<TextLink href="/product">Explore the platform</TextLink>}
         >
-          {foundation.items.map((item) => (
-            <EditorialTile key={item.title} item={item} sizes="(max-width: 560px) 84vw, 600px" />
-          ))}
+          {foundation.items.map((item) =>
+            "media" in item && item.media ? (
+              <EditorialTile
+                key={item.title}
+                item={{ ...item, media: item.media }}
+                sizes="(max-width: 560px) 84vw, 600px"
+              />
+            ) : (
+              <EditorialTile key={item.title} item={item} visual={<TeamMedia />} />
+            ),
+          )}
         </EditorialCarousel>
       </Section>
 
@@ -64,7 +73,11 @@ function Home() {
         <div className={layout.pair}>
           {[intelligence.governance, intelligence.models].map((item) => (
             <figure className={layout.pairItem} key={item.title}>
-              <MediaFrame media={item.media} sizes="(max-width: 860px) 100vw, 846px" />
+              {item === intelligence.models ? (
+                <ModelMedia label={item.media.alt} />
+              ) : (
+                <MediaFrame media={item.media} sizes="(max-width: 860px) 100vw, 846px" />
+              )}
               <figcaption>
                 <Caption title={item.title} text={item.text} size="lg" />
               </figcaption>
@@ -77,23 +90,28 @@ function Home() {
       <Section id="operations">
         <SectionHeading id="operations-title" title={operations.title} text={operations.text} />
         <EditorialCarousel label="Self-driving operations" tileWidth={480} tileHeight={576}>
-          {operations.items.map((item) => (
-            <EditorialTile key={item.title} item={item} sizes="(max-width: 560px) 84vw, 480px" />
-          ))}
+          {operations.items.map((item) =>
+            "media" in item && item.media ? (
+              <EditorialTile
+                key={item.title}
+                item={{ ...item, media: item.media }}
+                sizes="(max-width: 560px) 84vw, 480px"
+              />
+            ) : (
+              <EditorialTile key={item.title} item={item} visual={<DecisionsMedia />} />
+            ),
+          )}
         </EditorialCarousel>
       </Section>
 
       <Section id="industries">
         <SectionHeading id="industries-title" title={industries.title} text={industries.text} />
-        <WorkflowExamples />
+        <WorkflowExamples editorial />
       </Section>
 
       <Section id="stories">
         <SectionHeading id="stories-title" title={stories.title} text={stories.text} />
         <ArticleGrid items={stories.items} />
-        <TextLink href="/engineering-blog" variant="filled">
-          View all articles
-        </TextLink>
       </Section>
 
       <FinalCTA title={closing.title} text={closing.text} placement="home_closing" />
