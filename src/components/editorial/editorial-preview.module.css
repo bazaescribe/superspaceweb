@@ -1,0 +1,95 @@
+.scene {
+  container-type: inline-size;
+  border-radius: var(--editorial-radius-lg);
+}
+
+.scene .panel {
+  position: absolute;
+  inset: 14% auto auto 18.167%;
+  display: grid;
+  gap: min(20px, 3.5cqw);
+  width: 63.667%;
+  padding: min(32px, 5.33cqw);
+  background: var(--editorial-dark-canvas);
+  border: 1px solid var(--editorial-dark-border);
+  box-shadow: 0 16px 24px rgb(0 0 0 / 24%);
+}
+
+.intro strong {
+  font: 700 20px/1.2 var(--font-heading);
+}
+
+.panel p {
+  margin: 4px 0 0;
+}
+
+.intro p,
+.panel small,
+.tabs,
+.rows dt,
+.stock thead {
+  color: rgb(255 255 255 / 70%);
+}
+
+.tabs,
+.rows div {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.scene .icon {
+  display: inline-block;
+  width: auto;
+  height: auto;
+  flex: none;
+  vertical-align: middle;
+}
+
+.rows {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+}
+
+.rows div {
+  justify-content: space-between;
+}
+
+.rows dd {
+  margin: 0;
+}
+
+.card {
+  padding: 10px;
+  border: 1px solid var(--editorial-dark-border);
+  border-radius: 8px;
+  background: var(--editorial-dark-raised);
+}
+
+.stock {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.stock :is(th, td) {
+  padding: 6px 2px;
+  border-bottom: 1px solid var(--editorial-dark-border);
+}
+
+.stock tr > :last-child {
+  text-align: right;
+}
+
+@container (max-width: 400px) {
+  .scene .panel {
+    left: 11%;
+    width: 78%;
+    font-size: 10px;
+  }
+  .intro strong {
+    font-size: 16px;
+  }
+}

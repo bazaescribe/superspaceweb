@@ -94,3 +94,37 @@
     --preview-yellow: #ffd65b;
   }
 }
+
+@layer tokens {
+  .editorial {
+    --editorial-light-canvas: #fafafa;
+    --editorial-light-content: #1a1a1a;
+    --editorial-dark-canvas: #141414;
+    --editorial-dark-raised: #1f1f1f;
+    --editorial-dark-border: #ffffff0f;
+  }
+
+  .editorial[data-theme="light"],
+  .editorial [data-theme="light"] {
+    --color-background: var(--editorial-light-canvas);
+    --color-background-secondary: #1a1a1a05;
+    --color-background-tertiary: #1a1a1a14;
+    --color-content: var(--editorial-light-content);
+    --color-content-secondary: #1a1a1ab2;
+    --color-content-tertiary: #1a1a1a66;
+    --color-border: #1a1a1a0f;
+    --color-interactive-default: #1a1a1a05;
+    --color-interactive-hover: #1a1a1a0a;
+    --color-interactive-selected: #1a1a1a14;
+  }
+
+  .editorial [data-theme="dark"] {
+    --color-background: var(--editorial-dark-canvas);
+    --color-background-secondary: var(--editorial-dark-canvas);
+    --color-background-tertiary: var(--editorial-dark-raised);
+    --color-border: var(--editorial-dark-border);
+    --color-interactive-default: #ffffff0a;
+    --color-interactive-hover: #ffffff14;
+    --color-interactive-selected: #ffffff1f;
+  }
+}

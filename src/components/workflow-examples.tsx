@@ -176,7 +176,7 @@ const examples: readonly Example[] = [
   },
 ];
 
-export function WorkflowExamples() {
+export function WorkflowExamples({ editorial = false }: { editorial?: boolean } = {}) {
   const copy = useCopy();
   const group = useId();
   const [active, setActive] = useState(0);
@@ -192,15 +192,23 @@ export function WorkflowExamples() {
           </Fragment>
         ))}
       </div>
-      <div className={styles.viewport} data-example={example.id}>
-        <WorkflowLight />
+      <div className={styles.viewport} data-example={example.id} data-editorial={editorial || undefined}>
+        {editorial ? (
+          <Image
+            className={styles.editorialBackdrop}
+            src="/assets/editorial/home/industries.webp"
+            alt=""
+            fill
+            sizes="(max-width: 1344px) 100vw, 1280px"
+          />
+        ) : <WorkflowLight />}
         <AnimatePresence initial={false} mode="wait">
           <motion.div key={example.id} className={styles.slide}
             initial={{ opacity: 0, x: reduced ? 0 : 48 }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: reduced ? 0 : -32 }}
             transition={{ duration: reduced ? 0 : 0.18, ease: "easeOut" }}>
-            <WorkflowExample example={example} />
+            <WorkflowExample example={example} editorial={editorial} />
           </motion.div>
         </AnimatePresence>
       </div>
@@ -209,7 +217,7 @@ export function WorkflowExamples() {
   );
 }
 
-function WorkflowExample({ example }: { example: (typeof examples)[number] }) {
+function WorkflowExample({ example, editorial }: { example: Example; editorial: boolean }) {
   const copy = useCopy();
   const context = [
     ["Demand", example.demand],
@@ -219,15 +227,17 @@ function WorkflowExample({ example }: { example: (typeof examples)[number] }) {
   return (
     <div className={styles.stage} data-example={example.id} data-theme="dark">
       <div className={styles.intro}>
-        <h3>{copy(example.title)}</h3>
-        <dl>
+        <h3>{copy(editorial && example.id === "logistics" ? "Coordinate shipments, appointments and deadlines across partners." : example.title)}</h3>
+        {editorial && example.id === "logistics" ? (
+          <p className={styles.editorialDetail}>{copy("Import operations · Dispatch · Exceptions")}</p>
+        ) : <dl>
           {context.map(([label, value]) => (
             <div key={label}>
               <dt>{copy(label)}</dt>
               <dd>{copy(value)}</dd>
             </div>
           ))}
-        </dl>
+        </dl>}
       </div>
       <div className={styles.mockups}>
         <RecordMockup record={example.record} />

@@ -2,22 +2,40 @@
 import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
 
-export function LanguageSelector() {
+export function LanguageSelector({ inline = false }: { inline?: boolean } = {}) {
   const locale = useLocale();
   const pathname = usePathname();
+  const selectLanguage = (language: string) => {
+    if (language === locale) return;
+    const secure = location.protocol === "https:" ? "; Secure" : "";
+    document.cookie = "superspace-locale=" + language + "; Path=/; Max-Age=31536000; SameSite=Lax" + secure;
+    window.location.assign("/" + language + (pathname === "/" ? "" : pathname) + location.search + location.hash);
+  };
+
+  if (inline) {
+    return (
+      <div
+        className="editorial-footer-languages"
+        role="group"
+        aria-label={locale === "es" ? "Idioma del sitio" : "Website language"}
+      >
+        <button type="button" lang="en" aria-pressed={locale === "en"} onClick={() => selectLanguage("en")}>
+          English
+        </button>
+        <button type="button" lang="es" aria-pressed={locale === "es"} onClick={() => selectLanguage("es")}>
+          Español
+        </button>
+      </div>
+    );
+  }
+
   return (
     <label className="language">
       <span className="sr-only">{locale === "es" ? "Idioma" : "Language"}</span>
       <select
         aria-label={locale === "es" ? "Idioma del sitio" : "Website language"}
         value={locale}
-        onChange={(event) => {
-          const language = event.target.value;
-          document.cookie = `superspace-locale=${language}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === "https:" ? "; Secure" : ""}`;
-          window.location.assign(
-            `/${language}${pathname === "/" ? "" : pathname}${window.location.search}${window.location.hash}`,
-          );
-        }}
+        onChange={(event) => selectLanguage(event.target.value)}
         style={{
           font: "inherit",
           color: "inherit",

@@ -13,6 +13,7 @@ export function BookingLink({
   label = "Book a demo",
   subject,
   designIcon = false,
+  icon = true,
 }: {
   inverse?: boolean;
   className?: string;
@@ -21,6 +22,8 @@ export function BookingLink({
   /** Prefills the email subject when the contact destination is a mailto link. */
   subject?: string;
   designIcon?: boolean;
+  /** Editorial primary actions omit the trailing icon where the design does. */
+  icon?: boolean;
 }) {
   const localizeCopy = useCopy();
   const external = bookingUrl.startsWith("http");
@@ -34,16 +37,18 @@ export function BookingLink({
       onClick={() => track({ name: "cta_clicked", cta: "talk_to_us", destination: href, placement })}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
     >
-      {localizeCopy(label)}{" "}
-      {localizeCopy(
-        designIcon ? (
-          <span className="inline-flex size-4 items-center justify-center" aria-hidden="true">
-            <Image src="/brand/cta-chevron.svg" alt="" width={6} height={10} />
-          </span>
-        ) : (
-          <SiteIcon name="arrow" />
-        ),
-      )}
+      {localizeCopy(label)}
+      {icon && " "}
+      {icon &&
+        localizeCopy(
+          designIcon ? (
+            <span className="inline-flex size-4 items-center justify-center" aria-hidden="true">
+              <Image src="/brand/cta-chevron.svg" alt="" width={6} height={10} />
+            </span>
+          ) : (
+            <SiteIcon name="arrow" />
+          ),
+        )}
     </a>
   );
 }
