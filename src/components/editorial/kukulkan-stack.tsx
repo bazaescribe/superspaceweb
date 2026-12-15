@@ -51,6 +51,8 @@ function CubeLabel({ transform, x, y, text }: { transform: string; x: number; y:
  * Product · Kukulkan architecture (Figma 69:6173), drawn with the frame's own
  * vector geometry so it matches the design one to one. Labels stay live text
  * so they translate; the drawing is decorative and the order is a list.
+ * Each layer carries `data-group` (interaction, engine, foundation) so the
+ * section's annotations can pull it out of the column on hover.
  */
 export function KukulkanStack({ label = "Kukulkan architecture layers" }: { label?: string }) {
   const copy = useCopy();
@@ -77,7 +79,7 @@ export function KukulkanStack({ label = "Kukulkan architecture layers" }: { labe
             fill="url(#kukulkan-shadow)"
           />
           {/* Foundation */}
-          <g>
+          <g data-group="foundation">
             <path
               transform="translate(-0.81 361.91)"
               d="M201.243 330.368L0.5 215.658V115.286L201.243 0.575876L401.986 115.286V215.658L201.243 330.368Z"
@@ -101,7 +103,7 @@ export function KukulkanStack({ label = "Kukulkan architecture layers" }: { labe
             />
           </g>
           {/* Kukulkan */}
-          <g>
+          <g data-group="engine" data-slab="kukulkan">
             <path
               transform="translate(-0.81 274.6)"
               d="M201.243 287.352L0.5 172.641V115.286L201.243 0.575876L401.986 115.286V172.641L201.243 287.352Z"
@@ -125,7 +127,7 @@ export function KukulkanStack({ label = "Kukulkan architecture layers" }: { labe
             />
           </g>
           {/* Capabilities */}
-          <g>
+          <g data-group="engine" data-slab="capabilities">
             <path
               transform="translate(-0.81 196.1)"
               d="M201.243 287.352L0.5 172.641V115.286L201.243 0.575876L401.986 115.286V172.641L201.243 287.352Z"
@@ -149,7 +151,7 @@ export function KukulkanStack({ label = "Kukulkan architecture layers" }: { labe
             />
           </g>
           {/* Rules and actions */}
-          <g>
+          <g data-group="engine" data-slab="rules">
             <path
               transform="translate(-0.81 117.6)"
               d="M201.243 287.352L0.5 172.641V115.286L201.243 0.575876L401.986 115.286V172.641L201.243 287.352Z"
@@ -173,7 +175,7 @@ export function KukulkanStack({ label = "Kukulkan architecture layers" }: { labe
             />
           </g>
           {/* Automation */}
-          <g>
+          <g data-group="interaction" data-cube="automation">
             <path
               transform="translate(112.1 26.52)"
               d="M88.3251 0.575876L0.5 50.7616V108.117L88.3251 158.302L176.15 108.117V50.7616L88.3251 0.575876Z"
@@ -200,7 +202,7 @@ export function KukulkanStack({ label = "Kukulkan architecture layers" }: { labe
             />
           </g>
           {/* Workspaces */}
-          <g>
+          <g data-group="interaction" data-cube="workspaces">
             <path
               transform="translate(-0.82 91.04)"
               d="M88.3251 0.575876L0.5 50.7616V108.117L88.3251 158.302L176.15 108.117V50.7616L88.3251 0.575876Z"
@@ -227,7 +229,7 @@ export function KukulkanStack({ label = "Kukulkan architecture layers" }: { labe
             />
           </g>
           {/* Intelligence */}
-          <g>
+          <g data-group="interaction" data-cube="intelligence">
             <path
               transform="translate(225.01 91.04)"
               d="M88.3251 0.575876L0.5 50.7616V108.117L88.3251 158.302L176.15 108.117V50.7616L88.3251 0.575876Z"
@@ -254,7 +256,7 @@ export function KukulkanStack({ label = "Kukulkan architecture layers" }: { labe
             />
           </g>
           {/* Integrations */}
-          <g>
+          <g data-group="interaction" data-cube="integrations">
             <path
               transform="translate(112.1 155.57)"
               d="M88.3251 0.575876L0.5 50.7616V108.117L88.3251 158.302L176.15 108.117V50.7616L88.3251 0.575876Z"

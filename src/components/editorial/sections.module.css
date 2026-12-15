@@ -70,6 +70,69 @@
   font: 400 0.75rem/1.125rem var(--font-body);
 }
 
+/*
+ * Desktop: an annotation and its layers answer each other. Hovering either
+ * slides the layers out of the column within their own plane (no lift), so
+ * they keep their height and volume; the other annotations step back.
+ */
+@media (hover: hover) and (min-width: 861px) {
+  .kukulkan [data-group] {
+    transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .annotation {
+    transition: opacity 240ms ease;
+  }
+
+  .kukulkan [data-slab="capabilities"] {
+    transition-delay: 40ms;
+  }
+
+  .kukulkan [data-slab="rules"] {
+    transition-delay: 80ms;
+  }
+
+  /* Interaction layer: the four cubes spread apart across the top plane. */
+  .kukulkan:has([data-layer="interaction"]:hover, [data-group="interaction"]:hover) [data-cube="automation"] {
+    transform: translate(0, -7px);
+  }
+  .kukulkan:has([data-layer="interaction"]:hover, [data-group="interaction"]:hover) [data-cube="workspaces"] {
+    transform: translate(-12px, 0);
+  }
+  .kukulkan:has([data-layer="interaction"]:hover, [data-group="interaction"]:hover) [data-cube="intelligence"] {
+    transform: translate(12px, 0);
+  }
+  .kukulkan:has([data-layer="interaction"]:hover, [data-group="interaction"]:hover) [data-cube="integrations"] {
+    transform: translate(0, 7px);
+  }
+
+  /* Operational engine: the three slabs slide out toward their annotation. */
+  .kukulkan:has([data-layer="engine"]:hover, [data-group="engine"]:hover) [data-group="engine"] {
+    transform: translate(16px, 9.2px);
+  }
+
+  /* Foundation: the base slides out toward its annotation. */
+  .kukulkan:has([data-layer="foundation"]:hover, [data-group="foundation"]:hover) [data-group="foundation"] {
+    transform: translate(-16px, 9.2px);
+  }
+
+  .kukulkan:has([data-layer]:hover, [data-group]:hover) .annotation {
+    opacity: 0.45;
+  }
+  .kukulkan:has([data-layer="interaction"]:hover, [data-group="interaction"]:hover) [data-layer="interaction"],
+  .kukulkan:has([data-layer="engine"]:hover, [data-group="engine"]:hover) [data-layer="engine"],
+  .kukulkan:has([data-layer="foundation"]:hover, [data-group="foundation"]:hover) [data-layer="foundation"] {
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) and (min-width: 861px) and (prefers-reduced-motion: reduce) {
+  .kukulkan [data-group],
+  .annotation {
+    transition: none;
+  }
+}
+
 /* Model independence: provider wordmarks at their original proportions. */
 .providers {
   display: grid;
