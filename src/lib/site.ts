@@ -62,24 +62,32 @@ export const industries = [
   },
 ] as const;
 
+// Figma footer (33:2018). Destinations without a page yet (Press resources,
+// Investors, Product Hunt) are left out rather than linked to nothing.
 export const footerGroups = [
   {
     title: "Product",
     links: [
       { label: "Home", href: "/" },
-      { label: "Product", href: "/product" },
-      { label: "Capabilities", href: "/capabilities" },
+      { label: "Platform", href: "/product" },
       { label: "Intelligence", href: "/intelligence" },
-      { label: "How it works", href: "/how-it-works" },
-      { label: "FAQ", href: "/faq" },
+      { label: "Pricing", href: "/pricing" },
+      { label: "Blog", href: "/engineering-blog" },
     ],
   },
   {
     title: "Company",
     links: [
-      { label: "Company", href: "/company" },
+      { label: "About us", href: "/company" },
       { label: "Manifesto", href: "/manifesto" },
       { label: "Careers", href: "/careers" },
+    ],
+  },
+  {
+    title: "Legal and Trust",
+    links: [
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of service", href: "/terms" },
     ],
   },
   {

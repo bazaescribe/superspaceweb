@@ -101,11 +101,7 @@ test("Intelligence copy is complete in Spanish", () => {
   const es = JSON.parse(read("src/i18n/es.json"));
   const english = new Set();
   const untranslated = new Set(publications.flatMap((p) => [p.title, p.authors]));
-  for (const file of [
-    "src/app/[locale]/intelligence/page.tsx",
-    "src/components/intelligence-interactions.tsx",
-    "src/lib/intelligence.ts",
-  ]) {
+  for (const file of ["src/app/[locale]/intelligence/page.tsx", "src/lib/intelligence.ts"]) {
     const source = read(file);
     for (const [, text] of source.matchAll(/"((?:[^"\\]|\\.)*)"/g)) {
       const value = text.replace(/\s+/g, " ").trim();

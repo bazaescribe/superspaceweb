@@ -6,6 +6,7 @@ const routes = [
   "/product",
   "/capabilities",
   "/intelligence",
+  "/pricing",
   "/how-it-works",
   "/company",
   "/manifesto",

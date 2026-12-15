@@ -1,0 +1,158 @@
+/* Page-specific compositions built from the shared editorial primitives. */
+
+.points {
+  display: grid;
+  gap: 40px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.points h3 {
+  margin: 0 0 4px;
+  font: 700 1.5rem/1.8rem var(--font-heading);
+}
+
+.points p {
+  max-width: 360px;
+  margin: 0;
+  color: var(--color-content-secondary);
+  font: 400 0.75rem/1.125rem var(--font-body);
+}
+
+/* Managed platform: copy on the left, layer diagram on the right. */
+.managed {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 560px);
+  justify-content: space-between;
+  align-items: center;
+  gap: 48px;
+}
+
+/* Kukulkan: annotations placed around the central stack. */
+.kukulkan {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 420px) minmax(0, 1fr);
+  grid-template-rows: auto auto auto;
+  gap: 32px 48px;
+  align-items: center;
+}
+
+.kukulkan .diagram {
+  grid-column: 2;
+  grid-row: 1 / 4;
+}
+
+.kukulkan [data-layer="interaction"] {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.kukulkan [data-layer="foundation"] {
+  grid-column: 1;
+  grid-row: 3;
+}
+
+.kukulkan [data-layer="engine"] {
+  grid-column: 3;
+  grid-row: 2;
+}
+
+.annotation h3 {
+  margin: 0 0 4px;
+  font: 700 1.25rem/1.75rem var(--font-heading);
+}
+
+.annotation p {
+  max-width: 320px;
+  margin: 0;
+  color: var(--color-content-secondary);
+  font: 400 0.75rem/1.125rem var(--font-body);
+}
+
+/* Model independence: provider wordmarks at their original proportions. */
+.providers {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 48px 48px;
+  align-items: center;
+  margin: 0 0 32px;
+  padding: 0;
+  list-style: none;
+}
+
+.providers img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+
+.providerNote,
+.footnote {
+  margin: 0;
+  color: var(--color-content-tertiary);
+  font: 400 0.6875rem/1rem var(--font-body);
+}
+
+.stackGap {
+  display: grid;
+  gap: 48px;
+}
+
+[data-theme="dark"] .pairDark {
+  --editorial-surface: rgb(255 255 255 / 0.04);
+}
+
+@media (max-width: 1100px) {
+  .kukulkan {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    grid-template-rows: auto;
+  }
+  .kukulkan .diagram {
+    grid-column: 2;
+    grid-row: 1 / 4;
+  }
+  .kukulkan [data-layer] {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .providers {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .managed,
+  .kukulkan {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .managed .diagram,
+  .kukulkan .diagram {
+    grid-column: 1;
+    grid-row: auto;
+    max-width: 440px;
+    width: 100%;
+    justify-self: center;
+  }
+  .managed .diagram {
+    order: -1;
+  }
+  .kukulkan [data-layer] {
+    grid-column: 1;
+  }
+  .providers {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 32px 24px;
+  }
+}
+
+@media (max-width: 560px) {
+  .providers {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .points h3 {
+    font-size: 1.25rem;
+    line-height: 1.6rem;
+  }
+}

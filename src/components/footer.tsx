@@ -61,17 +61,15 @@ export function Footer({ cta = defaultCta }: { cta?: FooterCta | null }) {
           ))}
           <div className="v2-footer__actions">
             <p>
-              {localizeCopy("Superspace Intelligent Industries.")}
+              {localizeCopy("Superspace. The autonomous enterprise.")}
               <br />
-              {localizeCopy("Operational infrastructure for growing businesses.")}
+              {localizeCopy("Operational Intelligence for growing businesses.")}
               <br />
               {localizeCopy("Mexico City, MX.")}
               <br />
               {localizeCopy("Est. 2024. 2026 All Rights Reserved.")}
             </p>
             <div className="v2-footer__legal">
-              <Link href="/terms">{localizeCopy("Website Terms")}</Link>
-              <Link href="/privacy">{localizeCopy("Privacy Policy")}</Link>
               <a href="/llms.txt">{localizeCopy("LLMs")}</a>
             </div>
             <LanguageSelector />

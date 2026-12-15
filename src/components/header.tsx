@@ -57,12 +57,12 @@ export function Brand({
   );
 }
 
+// Figma navigation (4:137). "Platform" is the /product route; "Now" is the blog.
 const navigation = [
-  { href: "/product", label: "Product" },
-  { href: "/capabilities", label: "Capabilities" },
+  { href: "/product", label: "Platform" },
   { href: "/intelligence", label: "Intelligence" },
-  { href: "/how-it-works", label: "How it works" },
-  { href: "/company", label: "Company" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/engineering-blog", label: "Now" },
 ] as const;
 
 const mobileNavigation = [{ href: "/", label: "Home" }, ...navigation] as const;

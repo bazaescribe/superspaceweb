@@ -1,0 +1,50 @@
+/* Global hooks for the editorial marketing pages: header and button geometry
+   from the Figma navigation (57px) and pill actions (33px, label/sm). */
+@layer page {
+  .editorial {
+    --header-height: 57px;
+    color: var(--color-content);
+    background: var(--color-background);
+  }
+
+  .editorial .header--scrolled {
+    height: var(--header-height) !important;
+  }
+
+  .editorial .desktop-nav {
+    gap: var(--space-6);
+    margin-inline: auto;
+  }
+
+  .editorial .header__nav-link {
+    color: var(--color-content);
+    font-size: 0.6875rem;
+  }
+
+  .editorial :is(.editorial-button, .header__cta-content .button) {
+    min-height: 33px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1rem;
+    letter-spacing: 0;
+    text-transform: none;
+  }
+
+  .editorial .site-footer > .system-section__buffer {
+    display: block;
+  }
+
+  @media (max-width: 45rem) {
+    .editorial {
+      --header-height: 64px;
+    }
+    .editorial .editorial-button {
+      min-height: var(--control-touch-size);
+    }
+    .editorial .hero-actions .editorial-button {
+      flex: none;
+    }
+  }
+}
