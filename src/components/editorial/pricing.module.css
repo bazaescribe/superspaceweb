@@ -1,0 +1,203 @@
+.plan {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 32px;
+  box-sizing: border-box;
+  min-height: 510px;
+  padding: 25px;
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  background: var(--color-background);
+}
+
+[data-theme="light"] .plan {
+  background: #ffffff;
+}
+
+.plan[data-featured] {
+  /* The Figma card uses a watercolor image; until it is exported, a flat tint marks the featured plan. */
+  background: var(--color-background-secondary);
+}
+
+.plan :global(.button) {
+  justify-self: start;
+}
+
+.planBody {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+.planHeader {
+  display: grid;
+  gap: 4px;
+  max-width: 260px;
+}
+
+.planHeader h3 {
+  margin: 0;
+  font: 700 1.5rem/1.875rem var(--font-heading);
+}
+
+.planHeader p {
+  /* Two lines reserved so prices align across cards. */
+  min-height: 2.25rem;
+}
+
+.planHeader p,
+.price p {
+  margin: 0;
+  color: var(--color-content-secondary);
+  font: 400 0.75rem/1.125rem var(--font-body);
+}
+
+.price {
+  display: grid;
+  gap: 4px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.price strong {
+  font: 700 3rem/3.3rem var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.price span {
+  font: 500 0.625rem/0.9375rem var(--font-body);
+}
+
+.limits {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-content-secondary);
+  font: 400 0.75rem/1.125rem var(--font-body);
+}
+
+.notes {
+  display: grid;
+  gap: 8px;
+  margin-top: 24px;
+  color: var(--color-content-tertiary);
+  font: 400 0.75rem/1rem var(--font-body);
+}
+
+.notes p {
+  margin: 0;
+}
+
+/* ---- Comparison ---- */
+.tableScroll {
+  overflow-x: auto;
+}
+
+.tableScroll:focus-visible {
+  outline: 2px solid var(--color-content);
+  outline-offset: 4px;
+}
+
+.table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  font: 400 0.75rem/1rem var(--font-body);
+}
+
+.table th,
+.table td {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.table thead th {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.table tbody th {
+  width: 22%;
+  color: var(--color-content-secondary);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+.table tr:last-child > * {
+  border-bottom: 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font: 500 0.6875rem/1rem var(--font-body);
+}
+
+.badge[data-rating="positive"] {
+  background: rgb(0 188 125 / 0.12);
+  color: #00704a;
+}
+
+.badge[data-rating="caution"] {
+  background: rgb(240 165 0 / 0.14);
+  color: #8a5300;
+}
+
+.badge[data-rating="negative"] {
+  background: rgb(251 44 54 / 0.1);
+  color: #b4121b;
+}
+
+/* ---- FAQ ---- */
+.faq {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: var(--editorial-card-gap);
+}
+
+.faq h2 {
+  margin: 0;
+  font: 700 2rem/2.5rem var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.faq dl {
+  display: grid;
+  gap: 24px;
+  margin: 0;
+}
+
+.faq dt {
+  font: 600 0.875rem/1.25rem var(--font-body);
+}
+
+.faq dd {
+  margin: 4px 0 0;
+  color: var(--color-content-secondary);
+  font: 400 0.8125rem/1.25rem var(--font-body);
+}
+
+@media (max-width: 860px) {
+  .faq {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faq h2 {
+    font-size: 1.75rem;
+    line-height: 2.25rem;
+  }
+}
+
+@media (max-width: 560px) {
+  .plan {
+    min-height: 480px;
+  }
+  .faq h2 {
+    font-size: 1.5rem;
+    line-height: 2rem;
+  }
+}

@@ -56,8 +56,9 @@ test("footer preserves Figma ordering, canonical routes and working destinations
   assert.deepEqual(
     footerGroups.map((g) => g.links.map((l) => l.label)),
     [
-      ["Home", "Product", "Capabilities", "How it works", "FAQ"],
-      ["Company", "Manifesto", "Careers"],
+      ["Home", "Platform", "Intelligence", "Pricing", "Blog"],
+      ["About us", "Manifesto", "Careers"],
+      ["Privacy Policy", "Terms of service"],
       ["LinkedIn", "X (Twitter)", "Mail"],
     ],
   );

@@ -6,6 +6,7 @@ import { FooterReveal, FooterWordmark } from "@/components/footer-wordmark";
 import { footerGroups } from "@/lib/site";
 import { BookingLink } from "./booking-link";
 import { SectionBuffer } from "@/components/section-system";
+import { HoloMark } from "@/components/holo-mark";
 
 export type FooterCta = {
   title: string;
@@ -60,18 +61,17 @@ export function Footer({ cta = defaultCta }: { cta?: FooterCta | null }) {
             </nav>
           ))}
           <div className="v2-footer__actions">
+            <HoloMark />
             <p>
-              {localizeCopy("Superspace Intelligent Industries.")}
+              {localizeCopy("Superspace. The autonomous enterprise.")}
               <br />
-              {localizeCopy("Operational infrastructure for growing businesses.")}
+              {localizeCopy("Operational Intelligence for growing businesses.")}
               <br />
               {localizeCopy("Mexico City, MX.")}
               <br />
               {localizeCopy("Est. 2024. 2026 All Rights Reserved.")}
             </p>
             <div className="v2-footer__legal">
-              <Link href="/terms">{localizeCopy("Website Terms")}</Link>
-              <Link href="/privacy">{localizeCopy("Privacy Policy")}</Link>
               <a href="/llms.txt">{localizeCopy("LLMs")}</a>
             </div>
             <LanguageSelector />
