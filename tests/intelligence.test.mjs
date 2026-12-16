@@ -97,11 +97,11 @@ test("every publication links to its arXiv record and states limitations", () =>
   }
 });
 
-test("Intelligence copy is complete in Spanish", () => {
+test("Historical Intelligence scenario copy is complete in Spanish", () => {
   const es = JSON.parse(read("src/i18n/es.json"));
   const english = new Set();
   const untranslated = new Set(publications.flatMap((p) => [p.title, p.authors]));
-  for (const file of ["src/app/[locale]/intelligence/page.tsx", "src/lib/intelligence.ts"]) {
+  for (const file of ["src/lib/intelligence.ts"]) {
     const source = read(file);
     for (const [, text] of source.matchAll(/"((?:[^"\\]|\\.)*)"/g)) {
       const value = text.replace(/\s+/g, " ").trim();
@@ -117,6 +117,10 @@ test("Intelligence copy is complete in Spanish", () => {
   }
   const missing = [...english].filter((value) => !untranslated.has(value) && !es[value]);
   assert.deepEqual(missing, []);
+});
+
+test("Intelligence declares the English language of the final Figma copy", () => {
+  assert.match(read("src/app/[locale]/intelligence/page.tsx"), /<main[^>]*lang="en"/);
 });
 
 test("Intelligence is reachable from navigation and the sitemap", () => {

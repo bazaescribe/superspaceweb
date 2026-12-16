@@ -78,7 +78,6 @@ test("editorial copy is complete in Spanish", () => {
     "src/lib/editorial/research.ts",
     "src/app/[locale]/page.tsx",
     "src/app/[locale]/product/page.tsx",
-    "src/app/[locale]/intelligence/page.tsx",
     "src/app/[locale]/pricing/page.tsx",
   ];
   const ignore = new Set(["Superspace", "UniDataAgent", "Symbolic Separation", "Mistral AI", "LLM + Tools"]);
