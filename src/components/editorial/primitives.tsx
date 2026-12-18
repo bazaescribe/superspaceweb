@@ -17,18 +17,18 @@ import styles from "./editorial.module.css";
 type Title = string | readonly string[];
 
 /** Header, skip link, main landmark and footer shared by every editorial page. */
-export function MarketingLayout({ children, home = false }: { children: ReactNode; home?: boolean }) {
+export function MarketingLayout({ children, home = false, header, className = "" }: { children: ReactNode; home?: boolean; header?: ReactNode; className?: string }) {
   const copy = useCopy();
   return (
     <HeaderThemeScope
       defaultTone="light"
       data-theme="light"
-      className={home ? "site-v2 editorial home-editorial" : "site-v2 editorial"}
+      className={`site-v2 editorial ${home ? "home-editorial" : ""} ${className}`}
     >
       <a className="skip-link" href="#main-content">
         {copy("Skip to content")}
       </a>
-      <Header desktopBookingLabel="Book a demo" />
+      {header ?? <Header desktopBookingLabel="Book a demo" />}
       <main id="main-content" className={styles.page}>
         {children}
       </main>

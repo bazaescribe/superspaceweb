@@ -1,6 +1,7 @@
 "use client";
 import { useLocale } from "next-intl";
 import { usePathname } from "@/i18n/navigation";
+import { ignitionPath, ignitionPathForLocale } from "@/i18n/ignition-path";
 
 export function LanguageSelector({ inline = false }: { inline?: boolean } = {}) {
   const locale = useLocale();
@@ -9,7 +10,10 @@ export function LanguageSelector({ inline = false }: { inline?: boolean } = {}) 
     if (language === locale) return;
     const secure = location.protocol === "https:" ? "; Secure" : "";
     document.cookie = "superspace-locale=" + language + "; Path=/; Max-Age=31536000; SameSite=Lax" + secure;
-    window.location.assign("/" + language + (pathname === "/" ? "" : pathname) + location.search + location.hash);
+    const destination = pathname === ignitionPath
+      ? ignitionPathForLocale(language)
+      : "/" + language + (pathname === "/" ? "" : pathname);
+    window.location.assign(destination + location.search + location.hash);
   };
 
   if (inline) {

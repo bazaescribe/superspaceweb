@@ -1,0 +1,325 @@
+{
+  "en": {
+    "hero": {
+      "title": "Ignition. From operational challenges to working solutions in weeks.",
+      "text": "Work directly with the Superspace team to put operational intelligence to work in your business.",
+      "book": "Book a call",
+      "how": "See how it works"
+    },
+    "overview": [
+      {
+        "title": "Built around your operations. Ready for what's next.",
+        "paragraphs": [
+          "Ignition is Superspace's hands-on implementation program.",
+          "We work alongside your team to understand how your business runs, connect your existing systems, and build solutions to your most pressing challenges.",
+          "Together, we create a foundation for new workflows, automation, and AI as your business evolves."
+        ]
+      },
+      {
+        "title": "For teams ready to improve how they operate.",
+        "paragraphs": [
+          "Whether you need visibility across complex processes, want to automate critical workflows, or are ready to bring AI into everyday work, Ignition helps you take the next step.",
+          "We work with growing businesses and established enterprises that see better operations as a competitive advantage."
+        ]
+      },
+      {
+        "title": "Bring your challenges. We'll bring the technology.",
+        "emphasis": "You don't need an AI strategy",
+        "paragraphs": [
+          ", a dedicated engineering team, or perfectly organized data to get started.",
+          "All you need is a real business challenge, a team that understands it, and the willingness to work together.",
+          "We'll bring the platform, technical expertise, and implementation support."
+        ]
+      }
+    ],
+    "process": {
+      "title": "From your first challenge to a smarter operation.",
+      "text": "A clear process, tangible outcomes, and a dedicated team working alongside yours.",
+      "steps": [
+        {
+          "title": "Understand your business.",
+          "text": "We learn how your team works, what systems you use, and where work gets stuck. Together, we identify where Superspace can deliver the most value.",
+          "outcome": "Outcome: A clear implementation roadmap."
+        },
+        {
+          "title": "Build your foundation.",
+          "text": "We model your business, connect relevant data, and configure Superspace around your processes. This gives you a foundation for automation and AI.",
+          "outcome": "Outcome: A platform configured for your business."
+        },
+        {
+          "title": "Put your solution to work.",
+          "text": "We deploy your first solution, validate it with your team, and help them make it part of their everyday work.",
+          "outcome": "Outcome: A working solution in production."
+        },
+        {
+          "title": "Build on what works.",
+          "text": "Extend Superspace to new processes, teams, and use cases without starting from scratch.",
+          "outcome": "Outcome: A foundation for continuous improvement."
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Pricing built around your business.",
+      "text": "A one-time implementation fee and a monthly platform subscription, tailored to your needs.",
+      "plans": [
+        {
+          "title": "Ignition",
+          "subtitle": "Implementation & deployment",
+          "from": "From",
+          "amount": "$999*",
+          "period": "USD · One-time payment",
+          "features": [
+            "Operational assessment",
+            "Business modeling and configuration",
+            "Data and system integrations",
+            "Initial solution deployment",
+            "Team onboarding"
+          ]
+        },
+        {
+          "title": "Superspace Platform",
+          "subtitle": "Your operational infrastructure",
+          "from": "From",
+          "amount": "$499**",
+          "period": "USD / month",
+          "features": [
+            "Access to Superspace",
+            "Unlimited team members",
+            "Operational intelligence",
+            "Managed infrastructure and updates",
+            "Ongoing platform support"
+          ]
+        }
+      ],
+      "notes": ["* Based on the scope and complexity of your implementation.", "** Based on your organization's needs."]
+    },
+    "benefits": {
+      "title": "Being early has its advantages.",
+      "text": "We're working with a select group of organizations to shape the future of operational intelligence. Join us early for exclusive commercial benefits and a direct line to the team building Superspace.",
+      "tag": "Exclusive early adopter benefit",
+      "amount": "100%",
+      "creditTitle": "Your assessment fee becomes subscription credit.",
+      "creditText": "When you proceed with implementation, we credit 100% of your initial assessment fee toward your Superspace subscription.",
+      "items": [
+        {
+          "title": "Direct access to our team.",
+          "text": "Collaborate with the people designing and building Superspace, with a dedicated channel for feedback."
+        },
+        {
+          "title": "Help shape what comes next.",
+          "text": "Influence our product roadmap by sharing your team's needs and challenges."
+        },
+        {
+          "title": "Early access to new capabilities.",
+          "text": "Be among the first to use new features and capabilities as we expand the platform."
+        }
+      ],
+      "availability": "Credit available to a limited number of organizations participating in Ignition before March 31, 2027."
+    },
+    "faq": {
+      "title": "Before the call",
+      "items": [
+        {
+          "title": "Do we need to migrate our data?",
+          "text": "You can keep your existing systems. Together, we'll identify the data your solution needs and how to connect it to Superspace."
+        },
+        {
+          "title": "How soon can we start using it?",
+          "text": "We aim to get your first solution into production in weeks. Timing depends on the scope and integrations required."
+        },
+        {
+          "title": "Do we need an IT team?",
+          "text": "No. You just need people who understand your processes and can work with us during implementation."
+        },
+        {
+          "title": "Why is availability limited?",
+          "text": "We work directly with each organization, giving it the attention it needs from assessment to deployment."
+        },
+        {
+          "title": "What challenge should we bring?",
+          "text": "Bring an example of a process where your team loses time, money, or visibility. One recent case is enough."
+        },
+        {
+          "title": "Who should participate?",
+          "text": "People who know the process firsthand and can explain how it works and where it gets stuck."
+        },
+        {
+          "title": "Do we need to prepare figures?",
+          "text": "No. We can start with a real example and explore its impact together."
+        },
+        {
+          "title": "What happens next?",
+          "text": "If it's a good fit, we'll agree on the initial scope, priorities, and next steps."
+        }
+      ]
+    },
+    "closing": {
+      "title": "What would you solve first?",
+      "text": "Tell us what's holding your team back. We'll explore how Superspace can help and what it takes to get started.",
+      "duration": "30 minutes to talk about your business."
+    }
+  },
+  "es": {
+    "hero": {
+      "title": "Ignition. De retos operativos a soluciones en producción en semanas.",
+      "text": "Colabora directamente con nuestro equipo para llevar la inteligencia operativa a tu negocio.",
+      "book": "Agendar una llamada",
+      "how": "Ver cómo funciona"
+    },
+    "overview": [
+      {
+        "title": "Diseñado para tu operación. Listo para lo que sigue.",
+        "paragraphs": [
+          "Ignition es el programa de implementación de Superspace.",
+          "Trabajamos junto a tu equipo para entender cómo funciona tu negocio, conectar tus sistemas actuales y crear soluciones para tus retos más importantes.",
+          "Juntos construimos una base para incorporar nuevos flujos de trabajo, automatización e IA conforme evoluciona tu negocio."
+        ]
+      },
+      {
+        "title": "Para equipos que quieren operar mejor.",
+        "paragraphs": [
+          "Ya sea que necesites visibilidad en procesos complejos, automatizar flujos de trabajo críticos o incorporar IA al trabajo diario, Ignition te ayuda a dar el siguiente paso.",
+          "Trabajamos con empresas en crecimiento y organizaciones consolidadas que ven en una mejor operación una ventaja competitiva."
+        ]
+      },
+      {
+        "title": "Trae tus retos. Nosotros ponemos la tecnología.",
+        "emphasis": "No necesitas una estrategia de IA",
+        "paragraphs": [
+          ", un equipo de ingeniería dedicado ni datos perfectamente organizados para empezar.",
+          "Solo necesitas un reto real de tu negocio, un equipo que lo conozca y la disposición de trabajar juntos.",
+          "Nosotros aportamos la plataforma, la experiencia técnica y el acompañamiento durante la implementación."
+        ]
+      }
+    ],
+    "process": {
+      "title": "De tu primer reto a una operación más inteligente.",
+      "text": "Un proceso claro, resultados tangibles y un equipo dedicado a trabajar contigo.",
+      "steps": [
+        {
+          "title": "Entendemos tu negocio.",
+          "text": "Conocemos cómo trabaja tu equipo, qué sistemas utiliza y dónde se detienen los procesos. Juntos identificamos dónde Superspace puede aportar más valor.",
+          "outcome": "Resultado: un plan de implementación claro."
+        },
+        {
+          "title": "Construimos tu base operativa.",
+          "text": "Modelamos tu negocio, conectamos los datos relevantes y configuramos Superspace según tus procesos. Así establecemos una base para la automatización y la IA.",
+          "outcome": "Resultado: una plataforma configurada para tu negocio."
+        },
+        {
+          "title": "Ponemos tu solución en marcha.",
+          "text": "Desplegamos tu primera solución, la validamos con tu equipo y lo ayudamos a incorporarla a su trabajo diario.",
+          "outcome": "Resultado: una solución funcionando en producción."
+        },
+        {
+          "title": "Construimos sobre lo que funciona.",
+          "text": "Extiende Superspace a nuevos procesos, equipos y casos de uso sin empezar de cero.",
+          "outcome": "Resultado: una base para seguir mejorando."
+        }
+      ]
+    },
+    "pricing": {
+      "title": "Precios que se adaptan a tu negocio.",
+      "text": "Un pago único de implementación y una suscripción mensual a la plataforma, según tus necesidades.",
+      "plans": [
+        {
+          "title": "Ignition",
+          "subtitle": "Implementación y puesta en marcha",
+          "from": "Desde",
+          "amount": "$999*",
+          "period": "USD · Pago único",
+          "features": [
+            "Diagnóstico operativo",
+            "Modelado y configuración del negocio",
+            "Integración de datos y sistemas",
+            "Despliegue de la primera solución",
+            "Capacitación de tu equipo"
+          ]
+        },
+        {
+          "title": "Superspace Platform",
+          "subtitle": "Tu infraestructura operativa",
+          "from": "Desde",
+          "amount": "$499**",
+          "period": "USD / mes",
+          "features": [
+            "Acceso a Superspace",
+            "Usuarios ilimitados",
+            "Inteligencia operativa",
+            "Infraestructura y actualizaciones administradas",
+            "Soporte continuo de la plataforma"
+          ]
+        }
+      ],
+      "notes": [
+        "* Según el alcance y la complejidad de la implementación.",
+        "** Según las necesidades de tu organización."
+      ]
+    },
+    "benefits": {
+      "title": "Empezar antes tiene sus ventajas.",
+      "text": "Colaboramos con un grupo selecto de organizaciones para construir el futuro de la inteligencia operativa. Si te sumas desde ahora, tendrás beneficios comerciales exclusivos y acceso directo al equipo que construye Superspace.",
+      "tag": "Beneficio exclusivo para primeros clientes",
+      "amount": "100%",
+      "creditTitle": "Tu diagnóstico se convierte en crédito para tu suscripción.",
+      "creditText": "Si continúas con la implementación, aplicamos el 100% del importe de tu diagnóstico inicial como crédito para tu suscripción a Superspace.",
+      "items": [
+        {
+          "title": "Acceso directo a nuestro equipo.",
+          "text": "Colabora con quienes diseñan y construyen Superspace, con un canal dedicado para compartir sugerencias."
+        },
+        {
+          "title": "Ayuda a definir lo que viene.",
+          "text": "Influye en la evolución del producto al compartir las necesidades y los retos de tu equipo."
+        },
+        {
+          "title": "Acceso anticipado a nuevas capacidades.",
+          "text": "Sé de las primeras organizaciones en aprovechar nuevas funciones y capacidades conforme evoluciona la plataforma."
+        }
+      ],
+      "availability": "Crédito disponible para un número limitado de organizaciones que participen en Ignition antes del 31 de marzo de 2027."
+    },
+    "faq": {
+      "title": "Antes de la llamada",
+      "items": [
+        {
+          "title": "¿Tengo que migrar mis datos?",
+          "text": "Puedes conservar tus sistemas actuales. Juntos identificamos qué datos necesita tu solución y cómo conectarlos con Superspace."
+        },
+        {
+          "title": "¿Cuándo podemos empezar a usarlo?",
+          "text": "Buscamos llevar tu primera solución a producción en semanas. El plazo depende del alcance y las integraciones necesarias."
+        },
+        {
+          "title": "¿Necesito un equipo de tecnología?",
+          "text": "No. Solo necesitas personas que conozcan tus procesos y puedan trabajar con nosotros durante la implementación."
+        },
+        {
+          "title": "¿Por qué hay lugares limitados?",
+          "text": "Trabajamos directamente con cada organización para dedicarle la atención que necesita, desde el diagnóstico hasta la puesta en marcha."
+        },
+        {
+          "title": "¿Qué reto conviene traer?",
+          "text": "Trae un ejemplo de un proceso donde tu equipo pierde tiempo, dinero o visibilidad. Con un caso reciente basta."
+        },
+        {
+          "title": "¿Quién debería participar?",
+          "text": "Quienes conozcan el proceso de primera mano y puedan explicar cómo funciona y dónde se detiene."
+        },
+        {
+          "title": "¿Necesito preparar cifras?",
+          "text": "No. Podemos empezar con un caso real y explorar su impacto juntos."
+        },
+        {
+          "title": "¿Qué pasa después?",
+          "text": "Si podemos ayudarte, acordamos el alcance inicial, las prioridades y los siguientes pasos."
+        }
+      ]
+    },
+    "closing": {
+      "title": "¿Qué resolverías primero?",
+      "text": "Cuéntanos qué está frenando a tu equipo. Exploraremos juntos cómo Superspace puede ayudarte y qué hace falta para empezar.",
+      "duration": "30 minutos para hablar de tu negocio."
+    }
+  }
+}
