@@ -8,8 +8,6 @@ import { FooterReveal, FooterWordmark } from "@/components/footer-wordmark";
 import { footerGroups } from "@/lib/site";
 import { BookingLink } from "./booking-link";
 import { SectionBuffer } from "@/components/section-system";
-import { useLocale } from "next-intl";
-import { ignitionPath, ignitionPathForLocale } from "@/i18n/ignition-path";
 
 export type FooterCta = {
   title: string;
@@ -76,21 +74,14 @@ export function Footer({ cta = defaultCta, compact = false }: { cta?: FooterCta 
 
 function FooterLinks() {
   const copy = useCopy();
-  const locale = useLocale();
   return footerGroups.map((group) => (
     <nav className="v2-footer__group" aria-label={copy(group.title)} key={group.title}>
       <h2 className="v2-footer__label">{copy(group.title)}</h2>
-      {group.links.map((link) =>
-        link.href === ignitionPath ? (
-          <a href={ignitionPathForLocale(locale)} key={link.label}>
-            {copy(link.label)}
-          </a>
-        ) : (
-          <Link href={link.href} key={link.label}>
-            {copy(link.label)}
-          </Link>
-        ),
-      )}
+      {group.links.map((link) => (
+        <Link href={link.href} key={link.label}>
+          {copy(link.label)}
+        </Link>
+      ))}
     </nav>
   ));
 }

@@ -13,6 +13,7 @@ import {
 } from "@/components/editorial/primitives";
 import { ComparisonTable, FrequentlyAsked, PlanCard, PricingNotes } from "@/components/editorial/pricing";
 import { createPageMetadata } from "@/i18n/metadata";
+import { ignitionPathForLocale } from "@/i18n/ignition-path";
 import { planCapabilities } from "@/lib/editorial/capabilities";
 import { closing } from "@/lib/editorial/pages";
 import { comparison, plans, pricingFaq, pricingNotes, pricingPage } from "@/lib/editorial/pricing";
@@ -28,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-function PricingPage() {
+function PricingPage({ locale }: { locale: string }) {
   return (
     <MarketingLayout>
       <PageHero id="pricing-title" title={pricingPage.hero.title} text={pricingPage.hero.text}>
@@ -43,7 +44,11 @@ function PricingPage() {
             <PlanCard key={plan.id} plan={plan} />
           ))}
         </EditorialCarousel>
-        <PricingNotes notes={pricingNotes} />
+        <PricingNotes notes={pricingNotes}>
+          <a href={ignitionPathForLocale(locale)} className="underline underline-offset-4">
+            Ignition
+          </a>
+        </PricingNotes>
       </PageHero>
 
       <Section id="included">
@@ -78,5 +83,5 @@ function PricingPage() {
 export default async function LocalizedPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <PricingPage />;
+  return <PricingPage locale={locale} />;
 }

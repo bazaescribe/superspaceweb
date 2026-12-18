@@ -40,13 +40,14 @@ export function PlanCard({ plan }: { plan: Plan }) {
   );
 }
 
-export function PricingNotes({ notes }: { notes: readonly string[] }) {
+export function PricingNotes({ notes, children }: { notes: readonly string[]; children?: React.ReactNode }) {
   const copy = useCopy();
   return (
     <div className={styles.notes}>
       {notes.map((note) => (
         <p key={note}>{copy(note)}</p>
       ))}
+      {children}
     </div>
   );
 }
