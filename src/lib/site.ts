@@ -72,6 +72,7 @@ export const footerGroups = [
       { label: "Platform", href: "/product" },
       { label: "Intelligence", href: "/intelligence" },
       { label: "Pricing", href: "/pricing" },
+      { label: "Ignition", href: "/design-partners" },
     ],
   },
   {

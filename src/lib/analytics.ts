@@ -4,10 +4,12 @@ export type AnalyticsEvent =
   | { name: "page_view"; path: string }
   | {
       name: "cta_clicked";
-      cta: "talk_to_us";
+      cta: "talk_to_us" | "ignition_process";
       destination: string;
       placement: string;
-    };
+    }
+  | { name: "ignition_section_view"; section: "pricing" | "faq" }
+  | { name: "ignition_booking_completed"; placement: string };
 
 declare global {
   interface WindowEventMap {

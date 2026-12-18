@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { translate } from "../i18n/translate.ts";
+import { ignitionPath, ignitionPathForLocale } from "../i18n/ignition-path.ts";
 
 export const siteName = "Superspace";
 export const siteDescription =
@@ -25,7 +26,9 @@ export function createPageMetadata(
 ): Metadata {
   title = translate(title, locale);
   description = translate(description, locale);
-  const localizedPath = `/${locale}${path === "/" ? "" : path}`;
+  const pathForLocale = (language: string) =>
+    path === ignitionPath ? ignitionPathForLocale(language) : `/${language}${path === "/" ? "" : path}`;
+  const localizedPath = pathForLocale(locale);
   const socialTitle = absoluteTitle ? title : `${title} — ${siteName}`;
 
   return {
@@ -34,9 +37,9 @@ export function createPageMetadata(
     alternates: {
       canonical: localizedPath,
       languages: {
-        en: `/en${path === "/" ? "" : path}`,
-        es: `/es${path === "/" ? "" : path}`,
-        "x-default": `/en${path === "/" ? "" : path}`,
+        en: pathForLocale("en"),
+        es: pathForLocale("es"),
+        "x-default": pathForLocale("en"),
       },
     },
     openGraph: {

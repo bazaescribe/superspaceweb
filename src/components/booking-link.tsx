@@ -1,5 +1,6 @@
 "use client";
 import { useCopy } from "@/i18n/copy";
+import type { MouseEventHandler } from "react";
 
 import { bookingUrl } from "@/lib/site";
 import { SiteIcon } from "@/components/site-icon";
@@ -14,6 +15,8 @@ export function BookingLink({
   subject,
   designIcon = false,
   icon = true,
+  destination = bookingUrl,
+  onClick,
 }: {
   inverse?: boolean;
   className?: string;
@@ -24,17 +27,22 @@ export function BookingLink({
   designIcon?: boolean;
   /** Editorial primary actions omit the trailing icon where the design does. */
   icon?: boolean;
+  destination?: string;
+  onClick?: MouseEventHandler<HTMLAnchorElement>;
 }) {
   const localizeCopy = useCopy();
-  const external = bookingUrl.startsWith("http");
-  const href = bookingUrl.startsWith("mailto:")
-    ? `${bookingUrl}?subject=${encodeURIComponent(subject ?? "Superspace demo request")}`
-    : bookingUrl;
+  const external = destination.startsWith("http");
+  const href = destination.startsWith("mailto:")
+    ? `${destination}?subject=${encodeURIComponent(subject ?? "Superspace demo request")}`
+    : destination;
   return (
     <a
       className={`button ${inverse ? "button--inverse" : ""} ${className}`}
       href={href}
-      onClick={() => track({ name: "cta_clicked", cta: "talk_to_us", destination: href, placement })}
+      onClick={(event) => {
+        track({ name: "cta_clicked", cta: "talk_to_us", destination: href, placement });
+        onClick?.(event);
+      }}
       {...(external ? { target: "_blank", rel: "noreferrer" } : {})}
     >
       {localizeCopy(label)}
