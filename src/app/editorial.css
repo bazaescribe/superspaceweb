@@ -7,10 +7,6 @@
     background: var(--color-background);
   }
 
-  .editorial .header--scrolled {
-    height: var(--header-height) !important;
-  }
-
   .editorial .desktop-nav {
     gap: var(--space-6);
     margin-inline: auto;
@@ -200,5 +196,91 @@
 
   .editorial .header__nav-link:is(:hover, [aria-current]) {
     background: var(--color-interactive-selected);
+  }
+}
+
+@layer page {
+  .header--home .brand__full {
+    transition: filter 300ms var(--ease-standard);
+  }
+
+  .header--home:is(.header--dark, .header--menu-open) .brand__full {
+    filter: invert(1);
+  }
+
+  .editorial-footer-partners {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 32px;
+  }
+
+  @media (min-width: 768px) {
+    .editorial .editorial-footer-links {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767px) {
+    :root:has(.home-editorial) {
+      --home-chrome-background: #141414;
+      --home-chrome-top: 1px;
+      background-color: var(--home-chrome-background);
+    }
+
+    body:has(.home-editorial) {
+      background-color: var(--home-chrome-background);
+    }
+
+    .home-editorial {
+      --header-height: calc(64px + var(--home-chrome-top));
+      --home-chrome-radius: 16px;
+      background: var(--home-chrome-background);
+    }
+
+    .home-editorial .header.header--home {
+      /* Safari extends the solid background of the fixed bar into its status area. */
+      background: var(--home-chrome-background);
+      padding-block-start: var(--home-chrome-top);
+      backdrop-filter: none;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      top: 0;
+      transition: color 300ms var(--ease-standard);
+    }
+
+    /* The corners expose the fixed dark backing, even over light page content. */
+    .home-editorial .header.header--home::before {
+      content: "";
+      position: absolute;
+      inset: var(--home-chrome-top) 0 0;
+      z-index: -1;
+      pointer-events: none;
+      border-radius: var(--home-chrome-radius) var(--home-chrome-radius) 0 0;
+      background-color: var(--color-background);
+      transition: background-color 300ms var(--ease-standard);
+    }
+
+    .home-editorial .header.header--home.header--menu-open::before {
+      background-color: var(--home-chrome-background);
+    }
+
+    body:has(.home-editorial) .mobile-nav__inner {
+      padding-top: calc(64px + 32px + var(--home-chrome-top));
+    }
+
+    .home-editorial .site-footer .v2-footer {
+      width: calc(100% - 48px);
+    }
+
+    .home-editorial .editorial-footer-links {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .home-editorial :is(.hero-actions, #closing) .editorial-button {
+      min-height: 33px;
+    }
   }
 }

@@ -25,7 +25,15 @@ const defaultCta: FooterCta = {
 };
 
 /** Pages with their own closing argument can replace the shared footer call to action. */
-export function Footer({ cta = defaultCta, compact = false }: { cta?: FooterCta | null; compact?: boolean }) {
+export function Footer({
+  cta = defaultCta,
+  compact = false,
+  home = false,
+}: {
+  cta?: FooterCta | null;
+  compact?: boolean;
+  home?: boolean;
+}) {
   const localizeCopy = useCopy();
   return (
     <FooterReveal>
@@ -53,7 +61,7 @@ export function Footer({ cta = defaultCta, compact = false }: { cta?: FooterCta 
         <div className="v2-footer__top">
           {compact ? (
             <>
-              <FooterIdentity compact />
+              <FooterIdentity compact home={home} />
               <div className="editorial-footer-links">
                 <FooterLinks />
               </div>
@@ -86,7 +94,7 @@ function FooterLinks() {
   ));
 }
 
-function FooterIdentity({ compact = false }: { compact?: boolean }) {
+function FooterIdentity({ compact = false, home = false }: { compact?: boolean; home?: boolean }) {
   const copy = useCopy();
   return (
     <div className="v2-footer__actions">
@@ -103,14 +111,24 @@ function FooterIdentity({ compact = false }: { compact?: boolean }) {
       {compact ? (
         <>
           <LanguageSelector inline />
-          <Image
-            src="/assets/editorial/home/aws-startups.png"
-            unoptimized
-            className="editorial-footer-partner"
-            width={109}
-            height={32}
-            alt="AWS Startups"
-          />
+          <div className="editorial-footer-partners">
+            <Image
+              src="/assets/editorial/home/aws-startups.png"
+              unoptimized
+              className="editorial-footer-partner"
+              width={109}
+              height={32}
+              alt="AWS Startups"
+            />
+            {home && (
+              <Image
+                src="/assets/editorial/home-refresh/footer-nvidia.svg"
+                width={87}
+                height={32}
+                alt="NVIDIA Inception Program"
+              />
+            )}
+          </div>
           <a className="editorial-footer-llms" href="/llms.txt" aria-label={copy("LLMs")} title={copy("LLMs")}>
             <Image src="/assets/editorial/home/footer-terminal.svg" width={32} height={24} alt="" />
           </a>

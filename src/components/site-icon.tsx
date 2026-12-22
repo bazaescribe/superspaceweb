@@ -1,7 +1,19 @@
 import { HugeiconsIcon } from "@hugeicons/react";
-import { ArrowUpRight01Icon, ArrowDown01Icon, Menu01Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
+import {
+  ArrowUpRight01Icon,
+  ArrowRight02Icon,
+  ArrowDown01Icon,
+  Menu01Icon,
+  Cancel01Icon,
+} from "@hugeicons/core-free-icons";
 
-const icons = { arrow: ArrowUpRight01Icon, chevron: ArrowDown01Icon, menu: Menu01Icon, close: Cancel01Icon };
+const icons = {
+  arrow: ArrowUpRight01Icon,
+  right: ArrowRight02Icon,
+  chevron: ArrowDown01Icon,
+  menu: Menu01Icon,
+  close: Cancel01Icon,
+};
 
 export function SiteIcon({ name }: { name: keyof typeof icons }) {
   return (

@@ -1,40 +1,74 @@
 import "../editorial.css";
 
+import type { Viewport } from "next";
 import { setRequestLocale } from "next-intl/server";
-
+import Image from "next/image";
+import Link from "next/link";
+import { useLocale } from "next-intl";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { ArrowRight02Icon } from "@hugeicons/core-free-icons";
 import { EditorialCarousel } from "@/components/editorial/editorial-carousel";
-import {
-  ArticleGrid,
-  Caption,
-  EndLink,
-  EditorialTile,
-  FinalCTA,
-  MarketingLayout,
-  MediaFrame,
-  PageHero,
-  Section,
-  SectionHeading,
-  TextLink,
-} from "@/components/editorial/primitives";
-import { DecisionsMedia, ModelMedia, TeamMedia } from "@/components/editorial/home-media";
-import layout from "@/components/editorial/editorial.module.css";
-import { WorkflowExamples } from "@/components/workflow-examples";
+import { HomeFoundation } from "@/components/editorial/home-foundation";
+import styles from "@/components/editorial/home-refresh.module.css";
+import { FinalCTA, MarketingLayout, PageHero, Section, SectionHeading } from "@/components/editorial/primitives";
+import { useCopy } from "@/i18n/copy";
+import { ignitionPathForLocale } from "@/i18n/ignition-path";
 import { createPageMetadata } from "@/i18n/metadata";
 import { closing, home } from "@/lib/editorial/pages";
+import { HomeReliability } from "./intelligence/reliability";
+
+const assets = "/assets/editorial/home-refresh";
+
+export const viewport: Viewport = {
+  themeColor: [{ media: "(max-width: 767px)", color: "#141414" }],
+};
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   return createPageMetadata({
-    title: "Superspace — The operating platform for autonomous businesses.",
-    description: "Model your business, run your operations and put AI to work on a single, governed platform.",
+    title: "Superspace — Make AI understand how your business works",
+    description: home.hero.text,
     path: "/",
     absoluteTitle: true,
   });
 }
 
+function CopilotPreview() {
+  return (
+    <div className={styles.copilot} aria-hidden="true">
+      <div className={styles.copilotSidebar}>
+        <strong>Sales assistant</strong>
+        <p>Track your deals, prep for sales calls, and draft follow-ups.</p>
+        <ul>
+          <li>＋ New chat</li>
+          <li>◫ Pipeline</li>
+          <li>◇ Deals</li>
+          <li>◷ Calendar</li>
+        </ul>
+        <small>Recent conversations</small>
+        <ul>
+          <li data-selected="true">Draft follow-ups for open deals</li>
+          <li>Prepare for next week’s sales calls</li>
+          <li>Pricing strategy review</li>
+        </ul>
+      </div>
+      <div className={styles.copilotConversation}>
+        <strong>Draft follow-ups for open deals</strong>
+        <p>I found two open deals that are ready for a follow-up.</p>
+        <div>
+          <strong>2 follow-up drafts ready for review</strong>
+          <p>2 drafts · Awaiting your approval</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function Home() {
-  const { hero, foundation, intelligence, operations, industries, stories } = home;
+  const copy = useCopy();
+  const locale = useLocale();
+  const { hero, foundation, intelligence, industries, partners } = home;
   return (
     <MarketingLayout home>
       <PageHero
@@ -44,74 +78,91 @@ function Home() {
         media={hero.media}
         placement="home_hero"
         secondary={{ label: "Explore the platform", href: "/product" }}
+        home
       />
 
-      <Section id="foundation">
-        <SectionHeading id="foundation-title" title={foundation.title} text={foundation.text} />
-        <EditorialCarousel
-          label="Shared foundation"
-          tileWidth={600}
-          tileHeight={400}
-          trailing={<TextLink href="/product">Explore the platform</TextLink>}
-        >
-          {foundation.items.map((item) =>
-            "media" in item && item.media ? (
-              <EditorialTile
-                key={item.title}
-                item={{ ...item, media: item.media }}
-                sizes="(max-width: 560px) 84vw, 600px"
-              />
-            ) : (
-              <EditorialTile key={item.title} item={item} visual={<TeamMedia />} />
-            ),
-          )}
-        </EditorialCarousel>
-      </Section>
-
-      <Section id="intelligence" tone="dark">
-        <SectionHeading id="intelligence-title" title={intelligence.title} text={intelligence.text} />
-        <div className={layout.pair}>
-          {[intelligence.governance, intelligence.models].map((item) => (
-            <figure className={layout.pairItem} key={item.title}>
-              {item === intelligence.models ? (
-                <ModelMedia label={item.media.alt} />
-              ) : (
-                <MediaFrame media={item.media} sizes="(max-width: 860px) 100vw, 846px" />
-              )}
-              <figcaption>
-                <Caption title={item.title} text={item.text} size="lg" />
-              </figcaption>
-            </figure>
-          ))}
+      <Section id="programs" label={copy("Technology programs")}>
+        <div className={styles.programs}>
+          <p>{copy("Supported by leading technology programs.")}</p>
+          <div className={styles.programLogos}>
+            <Image src={`${assets}/aws-startups.png`} alt="AWS Startups" width={142} height={40} unoptimized />
+            <Image src={`${assets}/nvidia-inception.svg`} alt="NVIDIA Inception Program" width={109} height={40} />
+          </div>
+          <small>
+            {copy(
+              "© 2025 NVIDIA, the NVIDIA logo, and NVIDIA Inception are trademarks and/or registered trademarks of NVIDIA Corporation in the U.S. and other countries.",
+            )}
+          </small>
         </div>
-        <EndLink href="/intelligence">Explore intelligence</EndLink>
       </Section>
 
-      <Section id="operations">
-        <SectionHeading id="operations-title" title={operations.title} text={operations.text} />
-        <EditorialCarousel label="Self-driving operations" tileWidth={480} tileHeight={576}>
-          {operations.items.map((item) =>
-            "media" in item && item.media ? (
-              <EditorialTile
-                key={item.title}
-                item={{ ...item, media: item.media }}
-                sizes="(max-width: 560px) 84vw, 480px"
-              />
-            ) : (
-              <EditorialTile key={item.title} item={item} visual={<DecisionsMedia />} />
-            ),
-          )}
+      <Section id="intelligence">
+        <SectionHeading id="intelligence-title" title={intelligence.title} text={intelligence.text} spacing="lg" />
+        <EditorialCarousel label={intelligence.title} tileWidth={800} tileHeight={493.333} variant="home">
+          {intelligence.items.map(({ id, title, text }) => (
+            <article key={id} data-example={id} className={styles.aiCard}>
+              <div className={styles.aiCopy}>
+                <h3>{copy(title)}</h3>
+                <p>{copy(text)}</p>
+              </div>
+              <div className={styles.aiPreview} aria-hidden="true">
+                {id === "operational" && (
+                  <Image src={`${assets}/operations-preview.png`} alt="" width={400} height={437} unoptimized />
+                )}
+                {id === "automation" && (
+                  <Image src={`${assets}/workflow.webp`} alt="" width={3024} height={1964} sizes="1512px" />
+                )}
+                {id === "review" && <CopilotPreview />}
+                {id === "assistant" && (
+                  <Image src={`${assets}/assistant.webp`} alt="" width={1540} height={1964} sizes="770px" />
+                )}
+              </div>
+            </article>
+          ))}
         </EditorialCarousel>
+      </Section>
+
+      <Section id="foundation" label={copy(foundation.title)}>
+        <HomeFoundation>
+          <SectionHeading title={foundation.title} text={foundation.text} spacing="lg" />
+        </HomeFoundation>
+      </Section>
+
+      <Section id="reliability">
+        <SectionHeading
+          id="reliability-title"
+          title="Context changes everything."
+          text="Explore how structured operational context can improve AI performance on business tasks."
+          spacing="lg"
+        />
+        <HomeReliability />
       </Section>
 
       <Section id="industries">
         <SectionHeading id="industries-title" title={industries.title} text={industries.text} />
-        <WorkflowExamples editorial />
+        <div className={styles.industries}>
+          {industries.items.map(({ id, title, text }) => (
+            <article key={id} id={`industry-${id}`}>
+              <div className={styles.industryImage}>
+                <Image src={`${assets}/${id}.webp`} alt="" fill sizes="(max-width: 767px) 50vw, 296px" />
+              </div>
+              <h3>{copy(title)}</h3>
+              <p>{copy(text)}</p>
+            </article>
+          ))}
+        </div>
       </Section>
 
-      <Section id="stories">
-        <SectionHeading id="stories-title" title={stories.title} text={stories.text} />
-        <ArticleGrid items={stories.items} />
+      <Section id="design-partners">
+        <div className={styles.partners}>
+          <div>
+            <SectionHeading id="design-partners-title" title={partners.title} text={partners.text} />
+            <Link className="button button--inverse editorial-button" href={ignitionPathForLocale(locale)}>
+              {copy("Become a design partner")}
+              <HugeiconsIcon icon={ArrowRight02Icon} size={16} aria-hidden="true" />
+            </Link>
+          </div>
+        </div>
       </Section>
 
       <FinalCTA title={closing.title} text={closing.text} placement="home_closing" />

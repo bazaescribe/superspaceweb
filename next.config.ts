@@ -17,11 +17,7 @@ const nextConfig: NextConfig = {
       { source: `/${from}`, destination: `/${to}`, permanent: true },
       { source: `/:locale(en|es)/${from}`, destination: `/:locale/${to}`, permanent: true },
     ]);
-    return [
-      ...relocated,
-      { source: "/engineering-blog", destination: "/", permanent: false },
-      { source: "/:locale(en|es)/engineering-blog", destination: "/:locale", permanent: false },
-    ];
+    return relocated;
   },
 };
 

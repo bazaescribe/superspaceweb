@@ -17,7 +17,17 @@ import styles from "./editorial.module.css";
 type Title = string | readonly string[];
 
 /** Header, skip link, main landmark and footer shared by every editorial page. */
-export function MarketingLayout({ children, home = false, header, className = "" }: { children: ReactNode; home?: boolean; header?: ReactNode; className?: string }) {
+export function MarketingLayout({
+  children,
+  home = false,
+  header,
+  className = "",
+}: {
+  children: ReactNode;
+  home?: boolean;
+  header?: ReactNode;
+  className?: string;
+}) {
   const copy = useCopy();
   return (
     <HeaderThemeScope
@@ -32,7 +42,7 @@ export function MarketingLayout({ children, home = false, header, className = ""
       <main id="main-content" className={styles.page}>
         {children}
       </main>
-      <Footer cta={null} compact />
+      <Footer cta={null} compact home={home} />
     </HeaderThemeScope>
   );
 }
@@ -47,21 +57,29 @@ export function Section({
   tone,
   children,
   labelledBy = `${id}-title`,
+  label,
 }: {
   id: string;
   tone?: "dark";
   children: ReactNode;
   labelledBy?: string;
+  label?: string;
 }) {
   const content = <Container>{children}</Container>;
   if (tone === "dark")
     return (
-      <HeaderThemeRegion tone="dark" id={id} className={styles.section} aria-labelledby={labelledBy}>
+      <HeaderThemeRegion
+        tone="dark"
+        id={id}
+        className={styles.section}
+        aria-label={label}
+        aria-labelledby={label ? undefined : labelledBy}
+      >
         {content}
       </HeaderThemeRegion>
     );
   return (
-    <section id={id} className={styles.section} aria-labelledby={labelledBy}>
+    <section id={id} className={styles.section} aria-label={label} aria-labelledby={label ? undefined : labelledBy}>
       {content}
     </section>
   );
@@ -110,6 +128,7 @@ export function PageHero({
   text,
   media,
   placement,
+  home = false,
   secondary,
   children,
 }: {
@@ -117,6 +136,7 @@ export function PageHero({
   title: Title;
   text: string;
   media?: EditorialMedia;
+  home?: boolean;
   /** Analytics placement for the booking action; omit for heroes without actions. */
   placement?: string;
   secondary?: { label: string; href: string };
@@ -125,7 +145,7 @@ export function PageHero({
 }) {
   const copy = useCopy();
   return (
-    <section className={styles.hero} aria-labelledby={id}>
+    <section className={styles.hero} data-home-hero={home || undefined} aria-labelledby={id}>
       <Container>
         <div className={styles.heroCopy}>
           <h1 id={id}>
@@ -134,7 +154,7 @@ export function PageHero({
           <p>{copy(text)}</p>
           {placement && (
             <div className={`hero-actions ${styles.actions}`}>
-              <BookingLink placement={placement} icon={false} className="editorial-button" />
+              <BookingLink placement={placement} icon={home} arrowRight={home} className="editorial-button" />
               {secondary && (
                 <TextLink href={secondary.href} arrow={false}>
                   {secondary.label}
@@ -160,7 +180,7 @@ export function PageHero({
                 height={media.height}
                 alt={copy(media.alt)}
                 sizes={media.losslessSources ? undefined : "(max-width: 1328px) calc(100vw - 48px), 1280px"}
-                unoptimized={Boolean(media.losslessSources)}
+                unoptimized={home || Boolean(media.losslessSources)}
                 loading="eager"
                 fetchPriority="high"
                 quality={90}
@@ -379,7 +399,7 @@ export function FinalCTA({
       <Container>
         <div className={styles.cta}>
           <SectionHeading id={`${id}-title`} title={title} text={text} align="center" />
-          <BookingLink placement={placement} className="editorial-button" />
+          <BookingLink placement={placement} className="editorial-button" arrowRight={placement === "home_closing"} />
         </div>
       </Container>
     </section>
