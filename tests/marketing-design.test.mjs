@@ -57,7 +57,7 @@ test("footer preserves Figma ordering, canonical routes and working destinations
     footerGroups.map((g) => g.links.map((l) => l.label)),
     [
       ["Home", "Product", "Capabilities", "How it works", "FAQ"],
-      ["Company", "Manifesto", "Careers"],
+      ["Company", "Insights", "Manifesto", "Careers"],
       ["LinkedIn", "X (Twitter)", "Mail"],
     ],
   );

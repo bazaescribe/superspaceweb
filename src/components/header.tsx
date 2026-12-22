@@ -59,6 +59,7 @@ export function Brand({
 
 const navigation = [
   { href: "/product", label: "Product" },
+  { href: "/insights", label: "Insights" },
   { href: "/capabilities", label: "Capabilities" },
   { href: "/how-it-works", label: "How it works" },
   { href: "/company", label: "Company" },
