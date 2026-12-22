@@ -1,0 +1,125 @@
+.page {
+  min-height: 100vh;
+  background: var(--color-background);
+  color: var(--color-content);
+}
+
+.index {
+  padding-block: 96px 160px;
+}
+
+.feedLink {
+  display: inline-flex;
+  margin-bottom: 32px;
+  color: var(--color-content-secondary);
+  font-size: var(--text-meta);
+  text-decoration: none;
+}
+
+.feedLink:hover,
+.feedLink:focus-visible {
+  color: var(--color-content);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 64px 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  grid-column: span 6;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.cover {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  margin-bottom: 24px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-panel);
+  background: var(--color-background-secondary);
+}
+
+.cover img {
+  object-fit: cover;
+  transition: transform var(--duration-featured) var(--ease-standard);
+}
+
+.card:hover .cover img {
+  transform: scale(1.015);
+}
+
+.meta,
+.categories {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-content-tertiary);
+  font-size: var(--text-meta);
+}
+
+.draft {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 3px 8px;
+  color: var(--color-content-secondary);
+}
+
+.title {
+  max-width: 34rem;
+  margin: 12px 0 10px;
+  font: 700 clamp(1.5rem, 2.4vw, 2rem) / 1.08 var(--font-display);
+  letter-spacing: 0.01em;
+}
+
+.description {
+  max-width: 38rem;
+  margin: 0;
+  color: var(--color-content-secondary);
+  font-size: var(--text-body);
+  line-height: var(--leading-body);
+}
+
+.categories {
+  margin-top: 20px;
+}
+
+.empty {
+  max-width: 36rem;
+  color: var(--color-content-secondary);
+  line-height: var(--leading-body);
+}
+
+@media (max-width: 720px) {
+  .index {
+    padding-block: 64px 120px;
+  }
+
+  .grid {
+    gap: 56px;
+  }
+
+  .item {
+    grid-column: 1 / -1;
+  }
+
+  .cover {
+    border-radius: 10px;
+  }
+}

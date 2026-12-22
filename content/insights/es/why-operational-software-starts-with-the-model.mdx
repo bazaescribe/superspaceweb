@@ -1,0 +1,62 @@
+---
+title: "Por qué el software operativo comienza con el modelo"
+description: "Una mirada práctica a los objetos, estados, reglas y acciones que convierten un proceso de negocio en software confiable."
+publishedAt: "2026-12-21"
+status: "published"
+categories:
+  - Tecnología
+  - Producto
+authors:
+  - name: "Superspace"
+    role: "Equipo editorial"
+coverImage: "/assets/figma/backgrounds/optimized/cover-cotton-candy-1920.webp"
+coverAlt: "Un campo abstracto de luz rosa, azul y violeta"
+---
+
+La mayoría del software comienza con pantallas. El software operativo debe comenzar una capa más abajo: con un modelo claro del trabajo.
+
+Un buen modelo nombra las cosas con las que trabaja un equipo, los estados que pueden tener, las reglas que limitan el cambio y las acciones que las personas o los sistemas pueden realizar. La interfaz se vuelve una vista de ese modelo compartido.
+
+## Las cuatro partes básicas
+
+| Parte  | Pregunta que responde     | Ejemplo                                 |
+| ------ | ------------------------- | --------------------------------------- |
+| Objeto | ¿Con qué trabajamos?      | Pedido                                  |
+| Estado | ¿Dónde está ahora?        | Confirmado                              |
+| Regla  | ¿Qué debe ser cierto?     | El conductor tiene la licencia correcta |
+| Acción | ¿Qué puede pasar después? | Asignar conductor                       |
+
+Esta estructura es lo bastante simple para hablar de ella con una persona operadora. También es lo bastante precisa para guiar el comportamiento del software.
+
+## Las reglas deben estar cerca de la acción
+
+Una regla debe explicar por qué una acción está disponible o bloqueada. No debe quedar oculta en una pantalla, una hoja de cálculo o la memoria de una persona.
+
+```ts
+const puedeAsignarConductor =
+  pedido.estado === "confirmado" && conductor.disponible && conductor.licencias.includes(pedido.licenciaRequerida);
+```
+
+El código es solo una muestra. Lo importante es la forma: una acción, los datos que necesita y un resultado que las personas pueden rastrear.
+
+<Callout>Un buen modelo operativo usa las mismas palabras que las personas que hacen el trabajo.</Callout>
+
+## Un modelo, muchas vistas
+
+Una persona en despacho puede necesitar una fila de trabajo. Una gerente puede necesitar un resumen semanal. Un agente puede necesitar una lista de acciones seguras. Estas vistas pueden ser distintas aunque los objetos, las reglas y el estado sean los mismos.
+
+Esa separación permite cambiar el sistema sin perder su sentido. Un equipo puede mejorar una vista, agregar una acción o reforzar una regla sin reconstruir todo lo demás.
+
+## Comienza con un flujo acotado
+
+El mejor primer modelo no representa a toda la empresa. Representa un flujo con un inicio claro, un resultado claro y personas reales que pueden validar si el software refleja el trabajo.
+
+Anota:
+
+1. Los objetos involucrados.
+2. Los estados importantes.
+3. Las acciones que realizan las personas.
+4. Las reglas que permiten cada acción.
+5. La evidencia necesaria para explicar cada resultado.
+
+Esta lista conecta un proceso operativo con el software creado a su alrededor.

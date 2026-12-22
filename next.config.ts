@@ -12,6 +12,7 @@ const nextConfig: NextConfig = {
       ["deployment", "how-it-works"],
       ["offering", "capabilities"],
       ["solutions", "capabilities"],
+      ["engineering-blog", "insights"],
     ];
     return moved.flatMap(([from, to]) => [
       { source: `/${from}`, destination: `/${to}`, permanent: true },

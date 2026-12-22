@@ -1,0 +1,62 @@
+---
+title: "Why operational software starts with the model"
+description: "A practical look at the objects, states, rules and actions that turn a business process into dependable software."
+publishedAt: "2026-12-21"
+status: "published"
+categories:
+  - Technical
+  - Product insight
+authors:
+  - name: "Superspace"
+    role: "Editorial team"
+coverImage: "/assets/figma/backgrounds/optimized/cover-cotton-candy-1920.webp"
+coverAlt: "An abstract field of soft pink, blue and violet light"
+---
+
+Most software begins with screens. Operational software should begin one layer deeper: with a clear model of the work.
+
+A useful model names the things a team works with, the states those things can enter, the rules that limit change, and the actions people or systems may take. The interface then becomes one view of that shared model.
+
+## The four basic parts
+
+| Part   | Question it answers       | Example                        |
+| ------ | ------------------------- | ------------------------------ |
+| Object | What are we working with? | Order                          |
+| State  | Where is it now?          | Confirmed                      |
+| Rule   | What must be true?        | A driver has the right license |
+| Action | What may happen next?     | Assign driver                  |
+
+This structure is small enough to discuss with an operator. It is also exact enough to guide software behavior.
+
+## Rules belong near the action
+
+A rule should explain why an action is available or blocked. It should not hide inside a screen, a spreadsheet, or one person’s memory.
+
+```ts
+const canAssignDriver =
+  order.status === "confirmed" && driver.available && driver.licenseClasses.includes(order.requiredLicense);
+```
+
+The code is only an illustration. The important part is the shape: one action, its required facts, and a result people can trace.
+
+<Callout>A good operational model uses the same words as the people doing the work.</Callout>
+
+## One model, many views
+
+A dispatcher may need a queue. A manager may need a weekly summary. An agent may need a list of safe actions. These views can differ while the underlying objects, rules and state stay consistent.
+
+That split helps a system change without losing its meaning. Teams can improve a view, add an action, or tighten a rule without rebuilding every part around it.
+
+## Start with one bounded workflow
+
+The best first model is not the whole company. It is one workflow with a clear start, a clear result, and real people who can check whether the software matches the work.
+
+Write down:
+
+1. The objects involved.
+2. The states that matter.
+3. The actions people take.
+4. The rules that allow each action.
+5. The evidence needed to explain each result.
+
+That list is a useful bridge between an operating process and the software built around it.

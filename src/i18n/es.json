@@ -1678,5 +1678,12 @@
   "Permission": "Permiso",
   "Asset": "Activo",
   "Material": "Material",
-  "Due": "Vencimiento"
+  "Due": "Vencimiento",
+  "Insights": "Insights",
+  "Technical articles, industry perspectives, product insights, benchmarks and case studies from Superspace.": "Artículos técnicos, perspectivas de industria, ideas de producto, benchmarks y casos de estudio de Superspace.",
+  "Published insights": "Insights publicados",
+  "Follow the RSS feed": "Sigue el feed RSS",
+  "min read": "min de lectura",
+  "Categories": "Categorías",
+  "New insights are coming soon.": "Pronto publicaremos nuevos insights."
 }
