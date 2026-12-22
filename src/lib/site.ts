@@ -1,6 +1,7 @@
 export const contactEmail = "jl@superspaceos.com";
 export const contactUrl = `mailto:${contactEmail}`;
 export const legalEntityName = "Rosas Baza Consulting SA de CV";
+export const appUrl = "https://app.superspaceos.com";
 export const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL || contactUrl;
 
 export const industries = [
@@ -62,16 +63,61 @@ export const industries = [
   },
 ] as const;
 
-// Figma footer (33:2018). Destinations without a page yet (Press resources,
-// Investors, Product Hunt) are left out rather than linked to nothing.
+export const platformPillars = [
+  {
+    id: "ontology",
+    label: "Ontology",
+    href: "/product#kukulkan",
+    text: "Define your business objects, relationships and rules in a shared model that governs how work gets done.",
+    preview: "ontology-panel.png",
+    width: 468,
+    height: 406,
+  },
+  {
+    id: "operations",
+    label: "Operations",
+    href: "/how-it-works#operations",
+    text: "Give teams a shared view of their work and turn operational decisions into governed actions.",
+    preview: "operations-preview.png",
+    width: 400,
+    height: 437,
+  },
+  {
+    id: "intelligence",
+    label: "Intelligence",
+    href: "/intelligence",
+    text: "Give AI the context to reason about your business and the permissions to act within your rules.",
+    preview: "assistant.webp",
+    width: 1540,
+    height: 1964,
+  },
+  {
+    id: "applications",
+    label: "Applications",
+    href: "/product#modeling",
+    text: "Build workspaces and applications around the records, workflows and permissions your teams already use.",
+    preview: "workflow.webp",
+    width: 3024,
+    height: 1964,
+  },
+] as const;
+
+// Footer navigation uses the published site and platform destinations.
 export const footerGroups = [
   {
-    title: "Product",
+    title: "Site",
     links: [
       { label: "Home", href: "/" },
-      { label: "Platform", href: "/product" },
-      { label: "Intelligence", href: "/intelligence" },
       { label: "Pricing", href: "/pricing" },
+    ],
+  },
+  { title: "Platform", links: platformPillars },
+  {
+    title: "Industries",
+    links: [
+      { label: "Logistics", href: "/#industry-logistics" },
+      { label: "Distribution", href: "/#industry-distribution" },
+      { label: "Manufacturing", href: "/#industry-manufacturing" },
     ],
   },
   {
@@ -83,18 +129,18 @@ export const footerGroups = [
     ],
   },
   {
-    title: "Legal and Trust",
-    links: [
-      { label: "Privacy Policy", href: "/privacy" },
-      { label: "Terms of service", href: "/terms" },
-    ],
-  },
-  {
     title: "Contact",
     links: [
       { label: "LinkedIn", href: "https://www.linkedin.com/company/superspaceai/" },
       { label: "X (Twitter)", href: "https://x.com/superspaceai" },
       { label: "Mail", href: contactUrl },
+    ],
+  },
+  {
+    title: "Legal and Trust",
+    links: [
+      { label: "Privacy Policy", href: "/privacy" },
+      { label: "Terms of service", href: "/terms" },
     ],
   },
 ] as const;

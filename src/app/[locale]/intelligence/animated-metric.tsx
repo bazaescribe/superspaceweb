@@ -21,12 +21,14 @@ export function AnimatedMetric({
   format,
   description,
   delay = 0,
+  duration = 0.8,
 }: {
   label: string;
   value?: number;
   format: keyof typeof formatters;
   description: string;
   delay?: number;
+  duration?: number;
 }) {
   const { ref, entered, reducedMotion } = useScrollEntrance();
   const count = useMotionValue(0);
@@ -35,9 +37,9 @@ export function AnimatedMetric({
 
   useEffect(() => {
     if (!entered || reducedMotion || value === undefined) return;
-    const animation = animate(count, value, { duration: 0.8, delay, ease: "easeOut" });
+    const animation = animate(count, value, { duration, delay, ease: "easeOut" });
     return () => animation.stop();
-  }, [count, delay, entered, reducedMotion, value]);
+  }, [count, delay, duration, entered, reducedMotion, value]);
 
   const reveal = (offset: number) => ({
     initial: { opacity: 0, y: 7 },

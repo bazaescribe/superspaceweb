@@ -6,67 +6,56 @@ export type EditorialItem = EditorialCaption & { media: MediaSlot };
 
 export const home = {
   hero: {
-    title: "The operating platform for autonomous businesses.",
-    text: "Model your business, run your operations and put AI to work on a single, governed platform.",
+    title: "Make AI understand how your business works.",
+    text: "Deploy reliable, secure AI across your operations without rebuilding business logic for every new application.",
     media: media.homeHero,
   },
-  foundation: {
-    title: ["One shared foundation.", "Built around your business."],
-    text: "Your objects, your processes, your people. One operational context.",
-    items: [
-      {
-        title: "Model your business.",
-        text: "Define the objects, data and relationships that make up your operation.",
-        media: media.foundationModel,
-      },
-      {
-        title: "Define your processes.",
-        text: "Establish how work happens through rules, states and actions.",
-        media: media.foundationProcess,
-      },
-      {
-        title: "Bring your team.",
-        text: "Give everyone the context, permissions and tools they need to operate.",
-      },
-    ] satisfies (EditorialCaption & { media?: MediaSlot })[],
-  },
   intelligence: {
-    title: "AI that operates within your rules.",
-    text: "Give AI the context to understand your business and the governed capabilities to act within it.",
-    governance: {
-      title: "Deterministic governance.",
-      text: "Define the capabilities AI can use. Every action is evaluated against your business rules and permissions, dramatically reducing the risk of hallucinations.",
-      media: media.governance,
-    },
-    models: {
-      title: "Leverage the best models.",
-      text: "Keep your operational foundation independent of the model you choose for each task.",
-      media: media.models,
-    },
-  },
-  operations: {
-    title: ["Scale your business,", "not its complexity."],
-    text: "Build operations that become more autonomous as your business grows.",
+    title: "Intelligence where your business needs it.",
+    text: "From everyday operational decisions to intelligent applications, build on a foundation that understands your business.",
     items: [
       {
-        title: "Know what needs attention",
-        text: "Surface operational exceptions before they become expensive problems.",
-        media: media.attention,
+        id: "operational",
+        title: "Operational Intelligence",
+        text: "Detect exceptions, anticipate risks and surface what requires attention.",
       },
       {
-        title: "Connect your entire operation",
-        text: "Understand how resources, people and processes relate to one another.",
-        media: media.connect,
+        id: "automation",
+        title: "Intelligent automations",
+        text: "Coordinate actions across your operations within explicit business rules.",
       },
       {
-        title: "Turn decisions into actions",
-        text: "Execute business actions directly from their operational context.",
+        id: "review",
+        title: "Intelligent Copilots",
+        text: "Help your teams make decisions and complete complex operational tasks.",
       },
-    ] satisfies (EditorialCaption & { media?: MediaSlot })[],
+      {
+        id: "assistant",
+        title: "Connected assistants",
+        text: "Give customers and teams access to real operational information.",
+      },
+    ],
+  },
+  foundation: {
+    title: "One foundation for every intelligent operation.",
+    text: "Model your business once. Build applications, automate processes and deploy intelligence on shared operational infrastructure.",
   },
   industries: {
-    title: "Software that adapts to how you operate.",
-    text: "Superspace brings proven workflows to your operation and adapts them to your data, teams, and rules. See how the same workflow can assign drivers to deliveries, machines to production jobs, or teams to service requests.",
+    title: "Intelligence for the industries that keep the world moving.",
+    text: "Bring intelligent software to the industries where coordination, precision and timely decisions matter most.",
+    items: [
+      { id: "logistics", title: "Logistics", text: "Visibility, coordination and exception management." },
+      { id: "distribution", title: "Distribution", text: "Orders, inventory and intelligent commercial operations." },
+      {
+        id: "manufacturing",
+        title: "Manufacturing",
+        text: "Production visibility, quality and operational efficiency.",
+      },
+    ],
+  },
+  partners: {
+    title: "Help us shape the future of intelligent operations.",
+    text: "We’re inviting ambitious companies to work directly with our founding team, solve their most pressing operational challenges and shape the next generation of enterprise software.",
   },
   stories: {
     title: "Stories.",

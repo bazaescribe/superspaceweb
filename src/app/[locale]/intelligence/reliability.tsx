@@ -1,7 +1,11 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent } from "react";
+import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { motion } from "motion/react";
+import { useScrollEntrance } from "@/hooks/use-scroll-entrance";
+import { useCopy } from "@/i18n/copy";
+import { motionEase } from "@/lib/motion";
 import { failureComparison, reliabilityCategories } from "@/lib/intelligence-model";
 import { AnimatedMetric } from "./animated-metric";
 import styles from "./intelligence.module.css";
@@ -54,50 +58,16 @@ export function Reliability() {
         aria-labelledby={`reliability-tab-${active}`}
         tabIndex={0}
       >
-        <figure className={styles.reliabilityFigure}>
-          <div className={styles.reliabilityGrid}>
-            <div
-              className={styles.bars}
-              role="img"
-              aria-label={`${label} illustrative task success rates. Superspace ${rates.superspace}%. LLM + Tools ${rates.baseline}%.`}
-            >
-              {[
-                { label: "Superspace", value: rates.superspace, brand: true },
-                { label: "LLM + Tools", value: rates.baseline },
-              ].map((series) => (
-                <div key={series.label} aria-hidden="true">
-                  <div className={styles.barLabel}>
-                    {series.brand ? (
-                      <Image src="/assets/intelligence/superspace.svg" alt="Superspace" width={108} height={14} />
-                    ) : (
-                      series.label
-                    )}
-                    <span>{series.value}%</span>
-                  </div>
-                  <div className={styles.barTrack}>
-                    <span data-brand={series.brand} style={{ width: `${series.value}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className={styles.failure}>
-              <AnimatedMetric
-                label="Illustrative"
-                value={value ? Number.parseFloat(value) : undefined}
-                format={value === "0%" ? "percent" : "multiplier"}
-                description={
-                  value
-                    ? `${description} on ${label.toLowerCase()} tasks compared with an LLM using tools.`
-                    : description
-                }
-              />
-            </div>
-          </div>
-          <figcaption>
-            Illustrative task success rates: {rates.superspace}% with Superspace vs. {rates.baseline}% with an LLM using
-            tools.
-          </figcaption>
-        </figure>
+        <ReliabilityFigure label={label} rates={rates}>
+          <AnimatedMetric
+            label="Illustrative"
+            value={value ? Number.parseFloat(value) : undefined}
+            format={value === "0%" ? "percent" : "multiplier"}
+            description={
+              value ? `${description} on ${label.toLowerCase()} tasks compared with an LLM using tools.` : description
+            }
+          />
+        </ReliabilityFigure>
       </div>
       {reliabilityCategories.map(({ label }, index) =>
         index === active ? null : (
@@ -111,5 +81,96 @@ export function Reliability() {
         ),
       )}
     </div>
+  );
+}
+
+const homeAnimationDuration = 1.5;
+
+function ReliabilityFigure({
+  label,
+  rates,
+  children,
+  home = false,
+}: {
+  label: string;
+  rates: (typeof reliabilityCategories)[number]["rates"];
+  children: ReactNode;
+  home?: boolean;
+}) {
+  const copy = useCopy();
+  const { ref, entered, reducedMotion } = useScrollEntrance<HTMLDivElement>();
+  const animateBars = home && !reducedMotion;
+  return (
+    <figure className={styles.reliabilityFigure} data-home={home || undefined}>
+      <div className={styles.reliabilityGrid}>
+        <div
+          ref={home ? ref : undefined}
+          className={styles.bars}
+          role="img"
+          aria-label={`${copy(label)}. Superspace ${rates.superspace}%. LLM + Tools ${rates.baseline}%.`}
+        >
+          {[
+            { label: "Superspace", value: rates.superspace, brand: true },
+            { label: "LLM + Tools", value: rates.baseline },
+          ].map((series) => (
+            <div key={series.label} aria-hidden="true">
+              <div className={styles.barLabel}>
+                {series.brand ? (
+                  <Image src="/assets/intelligence/superspace.svg" alt="Superspace" width={108} height={14} />
+                ) : (
+                  copy(series.label)
+                )}
+                {!home && <span>{series.value}%</span>}
+              </div>
+              <div className={styles.barTrack}>
+                {home ? (
+                  <motion.span
+                    data-brand={series.brand}
+                    style={{ width: `${series.value}%` }}
+                    initial={false}
+                    animate={{ scaleX: !animateBars || entered ? 1 : 0 }}
+                    transition={{ duration: animateBars ? homeAnimationDuration : 0, ease: motionEase }}
+                  />
+                ) : (
+                  <span data-brand={series.brand} style={{ width: `${series.value}%` }} />
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className={styles.failure}>{children}</div>
+      </div>
+      <figcaption>
+        {home ? (
+          <>
+            {copy("Illustrative task success rates: 91% with Superspace vs. 57% with an LLM using tools.")}
+            <br />
+            {copy("Preliminary internal benchmark. Results are specific to the experimental setup.")}
+          </>
+        ) : (
+          <>
+            Illustrative task success rates: {rates.superspace}% with Superspace vs. {rates.baseline}% with an LLM using
+            tools.
+          </>
+        )}
+      </figcaption>
+    </figure>
+  );
+}
+
+export function HomeReliability() {
+  const copy = useCopy();
+  const { label, rates } = reliabilityCategories.find((category) => category.label === "Missing information")!;
+  const { value } = failureComparison(rates);
+  return (
+    <ReliabilityFigure label={label} rates={rates} home>
+      <AnimatedMetric
+        label={copy("Up to")}
+        value={value ? Number.parseFloat(value) : undefined}
+        format="multiplier"
+        description={copy("fewer failures on tasks with missing information compared with an LLM using tools.")}
+        duration={homeAnimationDuration}
+      />
+    </ReliabilityFigure>
   );
 }

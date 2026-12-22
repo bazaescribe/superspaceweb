@@ -5,13 +5,14 @@ import Image from "next/image";
 import { Link } from "@/i18n/navigation";
 import { usePathname } from "@/i18n/navigation";
 import { navigationState } from "@/lib/navigation";
+import { appUrl, platformPillars } from "@/lib/site";
 import { BookingLink } from "@/components/booking-link";
 import { AnimatePresence, motion } from "motion/react";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Menu09Icon, Cancel01Icon } from "@hugeicons/core-free-icons";
+import { Menu09Icon, Cancel01Icon, Login01Icon } from "@hugeicons/core-free-icons";
 import { motion as motionTokens, motionEase } from "@/lib/motion";
 import { useHeaderTheme } from "@/components/header-theme";
 import type { HeaderTone } from "@/lib/header-theme";
@@ -57,16 +58,20 @@ export function Brand({
   );
 }
 
-// Figma navigation (4:137). "Platform" is the /product route; "Now" is the blog.
+// Desktop links follow the editorial navigation.
 const navigation = [
   { href: "/product", label: "Platform" },
   { href: "/intelligence", label: "Intelligence" },
   { href: "/pricing", label: "Pricing" },
 ] as const;
 
-const mobileNavigation = [{ href: "/", label: "Home" }, ...navigation] as const;
+const mobileNavigation = [
+  { href: "/", label: "Home" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/engineering-blog", label: "Blog" },
+] as const;
 
-const shadeTransition = { duration: 0.48, ease: motionEase };
+const shadeTransition = { duration: 0.3, ease: motionEase };
 
 const menuVariants = {
   closed: {},
@@ -74,8 +79,8 @@ const menuVariants = {
 } as const;
 
 const shadeVariants = {
-  closed: { clipPath: "inset(0 0 100% 0)" },
-  open: { clipPath: "inset(0 0 0% 0)" },
+  closed: { opacity: 0 },
+  open: { opacity: 1 },
 } as const;
 
 const linkVariants = {
@@ -87,21 +92,21 @@ const linkVariants = {
   open: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.52, ease: motionEase },
+    transition: { duration: 0.32, ease: motionEase },
   },
 } as const;
 
 const reducedLinkVariants = {
-  closed: { opacity: 0 },
+  closed: { opacity: 0, transition: { duration: 0 } },
   open: { opacity: 1, transition: { duration: 0 } },
 } as const;
 
 const linksVariants = {
   closed: {
-    transition: { staggerChildren: 0.04, staggerDirection: -1 as const },
+    transition: { staggerChildren: 0.018, staggerDirection: -1 as const },
   },
   open: {
-    transition: { staggerChildren: 0.075, delayChildren: 0.32 },
+    transition: { staggerChildren: 0.04, delayChildren: 0.08 },
   },
 } as const;
 
@@ -155,7 +160,8 @@ export function Header({
 }: { tone?: HeaderTone; desktopBookingLabel?: string } = {}) {
   const localizeCopy = useCopy();
   const pathname = usePathname();
-  const usesHeroCtaTrigger = pathname === "/" || navigation.some(({ href }) => pathname === href);
+  const home = pathname === "/";
+  const usesHeroCtaTrigger = home || navigation.some(({ href }) => pathname === href);
   const headerTheme = useHeaderTheme();
   const tone = toneOverride ?? headerTheme?.tone ?? "dark";
   const dark = tone === "dark";
@@ -178,7 +184,7 @@ export function Header({
   const showDesktopCta = !!desktopBookingLabel || showCta;
   const buttonRef = useRef<HTMLButtonElement>(null);
   const chromeRef = useRef<HTMLElement>(null);
-  const shadeRef = useRef<HTMLDivElement>(null);
+  const menuRef = useRef<HTMLDivElement>(null);
   const setThemeHeaderElement = headerTheme?.setHeaderElement;
   const setChromeElement = useCallback(
     (element: HTMLElement | null) => {
@@ -191,9 +197,21 @@ export function Header({
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (event.key === "Escape" && open) {
+      if (!open) return;
+      if (event.key === "Escape") {
         setOpen(false);
         buttonRef.current?.focus();
+      }
+      if (event.key === "Tab") {
+        const brand = chromeRef.current?.querySelector<HTMLAnchorElement>(".header__brand");
+        const button = buttonRef.current;
+        const links = Array.from(menuRef.current?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? []);
+        const signIn = chromeRef.current?.querySelector<HTMLAnchorElement>(".header__sign-in");
+        const focusable = [button, brand, signIn, ...links].filter((element) => element != null);
+        const current = focusable.findIndex((element) => element === document.activeElement);
+        const next = (current + (event.shiftKey ? -1 : 1) + focusable.length) % focusable.length;
+        event.preventDefault();
+        focusable[next]?.focus();
       }
     };
     window.addEventListener("keydown", onKey);
@@ -208,16 +226,26 @@ export function Header({
   }, []);
 
   useEffect(() => {
-    const heroActions = document.querySelector(".hero-actions");
+    const heroActions = document.querySelector("main .hero-actions");
     if (!heroActions) return;
 
-    const observer = new IntersectionObserver(
-      ([entry]) => setHeroActionsPassed(!entry.isIntersecting && entry.boundingClientRect.bottom <= 64),
-      { rootMargin: "-64px 0px 0px 0px", threshold: 0 },
-    );
-
-    observer.observe(heroActions);
-    return () => observer.disconnect();
+    let observer: IntersectionObserver | undefined;
+    const observe = () => {
+      const top = Math.ceil(chromeRef.current?.getBoundingClientRect().bottom ?? 64);
+      observer?.disconnect();
+      observer = new IntersectionObserver(
+        ([entry]) => setHeroActionsPassed(!entry.isIntersecting && entry.boundingClientRect.bottom <= top),
+        { rootMargin: `-${top}px 0px 0px 0px`, threshold: 0 },
+      );
+      observer.observe(heroActions);
+    };
+    const resize = new ResizeObserver(observe);
+    if (chromeRef.current) resize.observe(chromeRef.current);
+    observe();
+    return () => {
+      resize.disconnect();
+      observer?.disconnect();
+    };
   }, [pathname]);
 
   useEffect(() => {
@@ -250,58 +278,51 @@ export function Header({
     return () => window.removeEventListener("resize", onResize);
   }, [setOpen]);
 
-  const updateChromeMask = (latest: { clipPath?: unknown }) => {
-    const match = String(latest.clipPath).match(/inset\(0(?:px)? 0(?:px)? ([\d.]+)% 0(?:px)?\)/);
-    if (!match) return;
-    const shade = shadeRef.current?.getBoundingClientRect();
-    if (!shade) return;
-    const edge = shade.top + shade.height * (1 - Number(match[1]) / 100);
-    chromeRef.current?.querySelectorAll<HTMLElement>("[data-menu-mask]").forEach((element) => {
-      const { top, height } = element.getBoundingClientRect();
-      const covered = Math.max(0, Math.min(height, edge - top));
-      element.style.clipPath =
-        element.dataset.menuMask === "negative" ? `inset(0 0 ${height - covered}px 0)` : `inset(${covered}px 0 0 0)`;
-    });
-  };
-
   const closeMenu = () => setOpen(false);
-  const menuOpenChrome = open || menuVisible;
 
   return (
     <header
       ref={setChromeElement}
-      className={`header ${scrolled ? "header--scrolled" : ""} ${dark ? "header--dark" : ""} ${menuOpenChrome ? "header--menu-open" : ""}`}
+      className={`header ${home ? "header--home" : ""} ${scrolled ? "header--scrolled" : ""} ${dark ? "header--dark" : ""} ${open ? "header--menu-open" : ""}`}
       data-tone={tone}
       data-theme={tone}
     >
       <nav className="shell header__inner" aria-label={localizeCopy("Primary navigation")}>
         <Link className="header__brand" href="/" aria-label={localizeCopy("Superspace home")} onClick={closeMenu}>
-          <span className="header__brand-tone" data-menu-mask="tone">
-            <Brand compactOnMobile inverse={dark} />
-          </span>
-          <span className="header__brand-negative" data-menu-mask="negative" aria-hidden="true">
-            <Brand compactOnMobile inverse />
-          </span>
+          <Brand inverse={!home && (open || dark)} />
         </Link>
         <div className="desktop-nav">
           {navigation.map((link) => (
             <NavigationLink key={link.href} {...link} />
           ))}
         </div>
-        <motion.div
-          className="header__cta"
-          initial={false}
-          animate={{
-            width: showDesktopCta ? "auto" : 0,
-          }}
-          transition={{ duration: reduceMotion ? 0 : 0.48, ease: motionEase }}
-          inert={!showDesktopCta}
-          aria-hidden={!showDesktopCta}
-        >
-          <div className="header__cta-content">
-            <BookingLink inverse={dark} placement="header_desktop" label={desktopBookingLabel} />
-          </div>
-        </motion.div>
+        <div className="header__actions">
+          <motion.div
+            className="header__cta"
+            initial={false}
+            animate={{
+              width: showDesktopCta ? "auto" : 0,
+            }}
+            transition={{ duration: reduceMotion ? 0 : 0.48, ease: motionEase }}
+            inert={!showDesktopCta}
+            aria-hidden={!showDesktopCta}
+          >
+            <div className="header__cta-content">
+              <BookingLink inverse={dark} placement="header_desktop" label={desktopBookingLabel} />
+            </div>
+          </motion.div>
+          <a className="header__sign-in" href={appUrl} aria-label={localizeCopy("Sign in")} onClick={closeMenu}>
+            <span className="header__sign-in-label">{localizeCopy("Sign in")}</span>
+            <HugeiconsIcon
+              className="header__sign-in-icon"
+              icon={Login01Icon}
+              size={16}
+              strokeWidth={1.75}
+              aria-hidden="true"
+              focusable="false"
+            />
+          </a>
+        </div>
         <button
           className={`menu-button ${open ? "menu-button--open" : ""}`}
           type="button"
@@ -314,27 +335,23 @@ export function Header({
             {localizeCopy(open ? "Close" : "Open")} {localizeCopy(" navigation")}
           </span>
           <span className="menu-button__icon" aria-hidden="true">
-            <span className="menu-button__glyph" data-menu-mask="tone">
-              <HugeiconsIcon icon={open ? Cancel01Icon : Menu09Icon} size={22} strokeWidth={1.75} focusable="false" />
-            </span>
-            <span className="menu-button__glyph menu-button__glyph--negative" data-menu-mask="negative">
-              <HugeiconsIcon icon={open ? Cancel01Icon : Menu09Icon} size={22} strokeWidth={1.75} focusable="false" />
-            </span>
+            <HugeiconsIcon icon={open ? Cancel01Icon : Menu09Icon} size={16} strokeWidth={1.75} focusable="false" />
           </span>
         </button>
       </nav>
       {portalReady &&
         createPortal(
           <AnimatePresence>
-            {showCta && !menuOpenChrome && (
+            {showCta && !menuVisible && (
               <motion.div
                 className="mobile-floating-cta"
+                data-home={home || undefined}
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? undefined : { opacity: 0, y: 24 }}
                 transition={reduceMotion ? { duration: 0 } : motionTokens.standard}
               >
-                <BookingLink placement="mobile_floating" designIcon />
+                <BookingLink placement="mobile_floating" arrowRight revealLabel={home && !reduceMotion} />
               </motion.div>
             )}
           </AnimatePresence>,
@@ -346,17 +363,18 @@ export function Header({
             {open && (
               <motion.div
                 id="mobile-navigation"
+                ref={menuRef}
                 className="mobile-nav"
+                role="navigation"
+                aria-label={localizeCopy("Mobile navigation")}
                 variants={menuVariants}
                 initial="closed"
                 animate="open"
                 exit="closed"
               >
                 <motion.div
-                  ref={shadeRef}
                   className="mobile-nav__shade"
                   variants={shadeVariants}
-                  onUpdate={updateChromeMask}
                   transition={reduceMotion ? { duration: 0 } : shadeTransition}
                   aria-hidden="true"
                 />
@@ -366,10 +384,26 @@ export function Header({
                       <MobileNavLink key={link.href} {...link} reduceMotion={reduceMotion} onClick={closeMenu} />
                     ))}
                     <motion.div
+                      className="mobile-nav__group-label"
+                      variants={reduceMotion ? reducedLinkVariants : linkVariants}
+                    >
+                      {localizeCopy("Platform")}
+                    </motion.div>
+                    {platformPillars.map((link) => (
+                      <MobileNavLink key={link.href} {...link} reduceMotion={reduceMotion} onClick={closeMenu} />
+                    ))}
+                    <motion.div
                       className="mobile-nav__cta"
                       variants={reduceMotion ? reducedLinkVariants : linkVariants}
                     >
-                      <BookingLink inverse className="mobile-nav__booking" placement="header_mobile" />
+                      <BookingLink
+                        inverse
+                        className="mobile-nav__booking"
+                        placement="header_mobile"
+                        label="Book a call"
+                        icon={false}
+                        onClick={closeMenu}
+                      />
                     </motion.div>
                   </motion.div>
                 </div>

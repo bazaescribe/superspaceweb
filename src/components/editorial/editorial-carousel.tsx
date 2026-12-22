@@ -20,6 +20,7 @@ export function EditorialCarousel({
   children,
   trailing,
   staggerEntrance = false,
+  variant,
 }: {
   label: string;
   tileWidth: number;
@@ -28,6 +29,7 @@ export function EditorialCarousel({
   /** Right-aligned control row content, such as "Explore the platform". */
   trailing?: ReactNode;
   staggerEntrance?: boolean;
+  variant?: "home";
 }) {
   const copy = useCopy();
   const track = useRef<HTMLDivElement>(null);
@@ -79,7 +81,7 @@ export function EditorialCarousel({
   } as CSSProperties;
 
   return (
-    <div className={styles.carousel} ref={staggerEntrance ? entrance.ref : undefined}>
+    <div className={styles.carousel} data-variant={variant} ref={staggerEntrance ? entrance.ref : undefined}>
       <div
         ref={track}
         className={styles.track}

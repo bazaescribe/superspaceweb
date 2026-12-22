@@ -756,3 +756,50 @@
     scroll-behavior: auto;
   }
 }
+
+.reliabilityFigure[data-home] {
+  --intelligence-accent: #5c10e8;
+  gap: 24px;
+  margin: 0;
+}
+
+.reliabilityFigure[data-home] .reliabilityGrid {
+  grid-template-columns: minmax(0, 2.12fr) minmax(0, 1fr);
+  gap: 48px;
+}
+
+.reliabilityFigure[data-home] .failure {
+  padding-inline: 48px 0;
+}
+
+.reliabilityFigure[data-home] .metricValue {
+  color: var(--intelligence-accent);
+  font-size: 3rem;
+}
+
+.reliabilityFigure[data-home] .barTrack span {
+  transform-origin: left;
+}
+
+.reliabilityFigure[data-home] figcaption {
+  color: var(--color-content-secondary);
+  font: 400 0.6875rem/1.35 var(--font-body);
+}
+
+@media (max-width: 767px) {
+  .reliabilityFigure[data-home] {
+    gap: 48px;
+  }
+
+  .reliabilityFigure[data-home] .reliabilityGrid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .reliabilityFigure[data-home] .failure {
+    grid-row: 1;
+    min-height: 0;
+    border: 0;
+    padding: 0;
+  }
+}

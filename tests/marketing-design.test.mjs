@@ -56,10 +56,12 @@ test("footer preserves Figma ordering, canonical routes and working destinations
   assert.deepEqual(
     footerGroups.map((g) => g.links.map((l) => l.label)),
     [
-      ["Home", "Platform", "Intelligence", "Pricing"],
+      ["Home", "Pricing"],
+      ["Ontology", "Operations", "Intelligence", "Applications"],
+      ["Logistics", "Distribution", "Manufacturing"],
       ["About us", "Manifesto", "Careers"],
-      ["Privacy Policy", "Terms of service"],
       ["LinkedIn", "X (Twitter)", "Mail"],
+      ["Privacy Policy", "Terms of service"],
     ],
   );
   for (const { links } of footerGroups)
@@ -68,7 +70,12 @@ test("footer preserves Figma ordering, canonical routes and working destinations
       if (label === "Mail") {
         assert.equal(href, `mailto:${contactEmail}`);
       } else if (href.startsWith("/")) {
-        assert.ok(href === "/" || existsSync(new URL(`src/app/[locale]${href}/page.tsx`, root)), href);
+        const [route, anchor] = href.split("#");
+        const page = `src/app/[locale]${route === "/" ? "" : route}/page.tsx`;
+        assert.ok(existsSync(new URL(page, root)), href);
+        if (anchor && !anchor.startsWith("industry-")) {
+          assert.ok(read(page).includes(`id="${anchor}"`), href);
+        }
       } else assert.ok(new URL(href).protocol === "https:");
     }
 });
