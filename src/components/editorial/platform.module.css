@@ -92,15 +92,35 @@
   width: min(100%, 600px, 52svh);
 }
 
-.mechanismDiagram [data-group] {
-  transition: translate 420ms var(--ease-standard);
-}
-
 @media (prefers-reduced-motion: no-preference) {
+  .mechanismDiagram [data-group] {
+    transition: translate 420ms var(--ease-standard);
+  }
+
+  /* Slide along the projected 30-degree axes of the horizontal faces. */
   .mechanism:has([data-layer="foundation"][data-active="true"]) [data-group="foundation"],
-  .mechanism:has([data-layer="engine"][data-active="true"]) [data-group="engine"],
+  .mechanism:has([data-layer="engine"][data-active="true"]) [data-group="engine"] {
+    translate: -16px 9.24px;
+  }
+
   .mechanism:has([data-layer="interaction"][data-active="true"]) [data-group="interaction"] {
-    translate: 0 -12px;
+    translate: var(--cube-slide);
+  }
+
+  .mechanismDiagram [data-cube="automation"] {
+    --cube-slide: -8px -4.62px;
+  }
+
+  .mechanismDiagram [data-cube="workspaces"] {
+    --cube-slide: -12px 6.93px;
+  }
+
+  .mechanismDiagram [data-cube="intelligence"] {
+    --cube-slide: 12px -6.93px;
+  }
+
+  .mechanismDiagram [data-cube="integrations"] {
+    --cube-slide: 8px 4.62px;
   }
 }
 

@@ -5,7 +5,6 @@ import { KukulkanStack } from "@/components/editorial/kukulkan-stack";
 import { OntologyMechanism } from "@/components/editorial/ontology-mechanism";
 import { PlatformLinks } from "@/components/editorial/platform-links";
 import {
-  Container,
   FeatureGrid,
   FinalCTA,
   MarketingLayout,
@@ -36,14 +35,12 @@ function OntologyPage() {
         placement="ontology_hero"
         secondary={{ label: "Explore the platform", href: "#mechanism" }}
       />
-      <section id="mechanism" aria-labelledby="mechanism-title">
-        <Container>
-          <h2 className="sr-only" id="mechanism-title">
-            {copy("How Ontology works")}
-          </h2>
-          <OntologyMechanism diagram={<KukulkanStack />} />
-        </Container>
-      </section>
+      <Section id="mechanism">
+        <h2 className="sr-only" id="mechanism-title">
+          {copy("How Ontology works")}
+        </h2>
+        <OntologyMechanism diagram={<KukulkanStack />} />
+      </Section>
       <Section id="capabilities">
         <SectionHeading
           id="capabilities-title"
