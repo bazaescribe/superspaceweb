@@ -392,3 +392,25 @@
     grid-template-columns: 1fr;
   }
 }
+
+[data-variant="applications"] .barTrack {
+  background: var(--color-background-tertiary);
+}
+
+[data-variant="applications"] .tabs button {
+  min-height: 33px;
+}
+
+[data-variant="applications"] .tabs button:is([aria-selected="true"], :hover) {
+  background: var(--color-interactive-selected);
+}
+
+[data-variant="applications"] .bars {
+  gap: 32px;
+}
+
+@media (max-width: 720px) {
+  [data-variant="applications"] .chartQuestion {
+    min-height: 0;
+  }
+}

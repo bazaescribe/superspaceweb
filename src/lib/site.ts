@@ -67,7 +67,7 @@ export const platformPillars = [
   {
     id: "ontology",
     label: "Ontology",
-    href: "/product#kukulkan",
+    href: "/ontology",
     text: "Define your business objects, relationships and rules in a shared model that governs how work gets done.",
     preview: "ontology-panel.png",
     width: 468,
@@ -76,7 +76,7 @@ export const platformPillars = [
   {
     id: "operations",
     label: "Operations",
-    href: "/how-it-works#operations",
+    href: "/operations",
     text: "Give teams a shared view of their work and turn operational decisions into governed actions.",
     preview: "operations-preview.png",
     width: 400,
@@ -94,7 +94,7 @@ export const platformPillars = [
   {
     id: "applications",
     label: "Applications",
-    href: "/product#modeling",
+    href: "/applications",
     text: "Build workspaces and applications around the records, workflows and permissions your teams already use.",
     preview: "workflow.webp",
     width: 3024,

@@ -29,7 +29,7 @@ export function EditorialCarousel({
   /** Right-aligned control row content, such as "Explore the platform". */
   trailing?: ReactNode;
   staggerEntrance?: boolean;
-  variant?: "home";
+  variant?: "immersive" | "gallery";
 }) {
   const copy = useCopy();
   const track = useRef<HTMLDivElement>(null);

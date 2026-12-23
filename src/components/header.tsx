@@ -58,12 +58,10 @@ export function Brand({
   );
 }
 
-// Desktop links follow the editorial navigation.
-const navigation = [
-  { href: "/product", label: "Platform" },
-  { href: "/intelligence", label: "Intelligence" },
+const desktopNavigation = [
+  ...platformPillars.map(({ id, href, label }) => ({ href, label: id === "applications" ? "Apps" : label })),
   { href: "/pricing", label: "Pricing" },
-] as const;
+];
 
 const mobileNavigation = [
   { href: "/", label: "Home" },
@@ -157,11 +155,12 @@ const serverHydrationSnapshot = () => false;
 export function Header({
   tone: toneOverride,
   desktopBookingLabel,
-}: { tone?: HeaderTone; desktopBookingLabel?: string } = {}) {
+  editorial = false,
+}: { tone?: HeaderTone; desktopBookingLabel?: string; editorial?: boolean } = {}) {
   const localizeCopy = useCopy();
   const pathname = usePathname();
   const home = pathname === "/";
-  const usesHeroCtaTrigger = home || navigation.some(({ href }) => pathname === href);
+  const usesHeroCtaTrigger = home || desktopNavigation.some(({ href }) => pathname === href);
   const headerTheme = useHeaderTheme();
   const tone = toneOverride ?? headerTheme?.tone ?? "dark";
   const dark = tone === "dark";
@@ -283,7 +282,7 @@ export function Header({
   return (
     <header
       ref={setChromeElement}
-      className={`header ${home ? "header--home" : ""} ${scrolled ? "header--scrolled" : ""} ${dark ? "header--dark" : ""} ${open ? "header--menu-open" : ""}`}
+      className={`header ${home ? "header--home" : ""} ${editorial ? "header--editorial" : ""} ${scrolled ? "header--scrolled" : ""} ${dark ? "header--dark" : ""} ${open ? "header--menu-open" : ""}`}
       data-tone={tone}
       data-theme={tone}
     >
@@ -292,7 +291,7 @@ export function Header({
           <Brand inverse={!home && (open || dark)} />
         </Link>
         <div className="desktop-nav">
-          {navigation.map((link) => (
+          {desktopNavigation.map((link) => (
             <NavigationLink key={link.href} {...link} />
           ))}
         </div>
@@ -308,7 +307,7 @@ export function Header({
             aria-hidden={!showDesktopCta}
           >
             <div className="header__cta-content">
-              <BookingLink inverse={dark} placement="header_desktop" label={desktopBookingLabel} />
+              <BookingLink inverse={dark} placement="header_desktop" label={desktopBookingLabel} icon={!editorial} />
             </div>
           </motion.div>
           <a className="header__sign-in" href={appUrl} aria-label={localizeCopy("Sign in")} onClick={closeMenu}>
@@ -345,13 +344,17 @@ export function Header({
             {showCta && !menuVisible && (
               <motion.div
                 className="mobile-floating-cta"
-                data-home={home || undefined}
+                data-home={home || editorial || undefined}
                 initial={reduceMotion ? false : { opacity: 0, y: 24 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={reduceMotion ? undefined : { opacity: 0, y: 24 }}
                 transition={reduceMotion ? { duration: 0 } : motionTokens.standard}
               >
-                <BookingLink placement="mobile_floating" arrowRight revealLabel={home && !reduceMotion} />
+                <BookingLink
+                  placement="mobile_floating"
+                  arrowRight
+                  revealLabel={(home || editorial) && !reduceMotion}
+                />
               </motion.div>
             )}
           </AnimatePresence>,

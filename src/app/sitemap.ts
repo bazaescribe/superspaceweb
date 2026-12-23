@@ -5,6 +5,9 @@ import { ignitionPath, ignitionPathForLocale } from "@/i18n/ignition-path";
 const routes = [
   "/",
   "/product",
+  "/ontology",
+  "/operations",
+  "/applications",
   "/capabilities",
   "/intelligence",
   "/pricing",

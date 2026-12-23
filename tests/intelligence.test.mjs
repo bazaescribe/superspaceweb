@@ -119,12 +119,18 @@ test("Historical Intelligence scenario copy is complete in Spanish", () => {
   assert.deepEqual(missing, []);
 });
 
-test("Intelligence declares the English language of the final Figma copy", () => {
-  assert.match(read("src/app/[locale]/intelligence/page.tsx"), /<main[^>]*lang="en"/);
+test("Intelligence inherits the active site locale and localizes the chart controls", () => {
+  const page = read("src/app/[locale]/intelligence/page.tsx");
+  const shell = read("src/app/[locale]/layout.tsx");
+  const inference = read("src/app/[locale]/intelligence/inference-chart.tsx");
+  assert.match(page, /<MarketingLayout>/);
+  assert.match(shell, /<html lang={locale}>/);
+  assert.match(inference, /copy\("View chart data"\)/);
+  assert.ok(JSON.parse(read("src/i18n/es.json"))["View chart data"]);
 });
 
 test("Intelligence is reachable from navigation and the sitemap", () => {
-  assert.match(read("src/components/header.tsx"), /href: "\/intelligence"/);
+  assert.match(read("src/components/header.tsx"), /desktopNavigation[\s\S]*?platformPillars\.map/);
   assert.match(read("src/lib/site.ts"), /href: "\/intelligence"/);
   assert.match(read("src/app/sitemap.ts"), /"\/intelligence"/);
 });

@@ -38,11 +38,11 @@ export function MarketingLayout({
       <a className="skip-link" href="#main-content">
         {copy("Skip to content")}
       </a>
-      {header ?? <Header desktopBookingLabel="Book a demo" />}
+      {header ?? <Header desktopBookingLabel="Book a demo" editorial />}
       <main id="main-content" className={styles.page}>
         {children}
       </main>
-      <Footer cta={null} compact home={home} />
+      <Footer cta={null} compact home />
     </HeaderThemeScope>
   );
 }
@@ -102,6 +102,7 @@ export function SectionHeading({
   align,
   spacing,
   as: Tag = "h2",
+  size,
 }: {
   id?: string;
   title: Title;
@@ -109,10 +110,11 @@ export function SectionHeading({
   align?: "center";
   spacing?: "lg";
   as?: "h2" | "h3";
+  size?: "md";
 }) {
   const copy = useCopy();
   return (
-    <div className={styles.heading} data-align={align} data-spacing={spacing}>
+    <div className={styles.heading} data-align={align} data-spacing={spacing} data-size={size}>
       <Tag id={id}>
         <Lines title={title} />
       </Tag>
@@ -129,6 +131,7 @@ export function PageHero({
   media,
   placement,
   home = false,
+  variant,
   secondary,
   children,
 }: {
@@ -137,6 +140,7 @@ export function PageHero({
   text: string;
   media?: EditorialMedia;
   home?: boolean;
+  variant?: "product" | "pricing";
   /** Analytics placement for the booking action; omit for heroes without actions. */
   placement?: string;
   secondary?: { label: string; href: string };
@@ -145,7 +149,7 @@ export function PageHero({
 }) {
   const copy = useCopy();
   return (
-    <section className={styles.hero} data-home-hero={home || undefined} aria-labelledby={id}>
+    <section className={styles.hero} data-hero={home ? "home" : variant} aria-labelledby={id}>
       <Container>
         <div className={styles.heroCopy}>
           <h1 id={id}>
@@ -170,7 +174,11 @@ export function PageHero({
                 <source
                   type="image/webp"
                   srcSet={media.losslessSources.map(({ src, width }) => `${src} ${width}w`).join(", ")}
-                  sizes="(max-width: 560px) calc(200vw - 80px), (max-width: 1344px) calc(100vw - 64px), 1280px"
+                  sizes={
+                    variant === "product"
+                      ? "(max-width: 767px) 862px, (max-width: 1344px) calc(100vw - 64px), 1280px"
+                      : "(max-width: 560px) calc(200vw - 80px), (max-width: 1344px) calc(100vw - 64px), 1280px"
+                  }
                 />
               )}
               <Image
@@ -179,7 +187,13 @@ export function PageHero({
                 width={media.width}
                 height={media.height}
                 alt={copy(media.alt)}
-                sizes={media.losslessSources ? undefined : "(max-width: 1328px) calc(100vw - 48px), 1280px"}
+                sizes={
+                  media.losslessSources
+                    ? undefined
+                    : variant === "product"
+                      ? "(max-width: 767px) 862px, (max-width: 1344px) calc(100vw - 64px), 1280px"
+                      : "(max-width: 1328px) calc(100vw - 48px), 1280px"
+                }
                 unoptimized={home || Boolean(media.losslessSources)}
                 loading="eager"
                 fetchPriority="high"
@@ -274,7 +288,7 @@ export function EditorialTile(props: EditorialTileProps) {
 export function FeatureGrid({ items }: { items: readonly Capability[] }) {
   const copy = useCopy();
   return (
-    <ul className={styles.grid}>
+    <ul className={styles.grid} data-columns={items.length === 3 ? 3 : undefined}>
       {items.map((item) => (
         <li className={styles.feature} key={item.title}>
           <CapabilityIcon name={item.icon} />
@@ -399,7 +413,7 @@ export function FinalCTA({
       <Container>
         <div className={styles.cta}>
           <SectionHeading id={`${id}-title`} title={title} text={text} align="center" />
-          <BookingLink placement={placement} className="editorial-button" arrowRight={placement === "home_closing"} />
+          <BookingLink placement={placement} className="editorial-button" arrowRight />
         </div>
       </Container>
     </section>

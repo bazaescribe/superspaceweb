@@ -3,6 +3,7 @@
 import { PauseIcon, PlayIcon } from "@hugeicons/core-free-icons";
 import { HugeiconsIcon } from "@hugeicons/react";
 import Image from "next/image";
+import { useCopy } from "@/i18n/copy";
 import { useState } from "react";
 import styles from "./intelligence.module.css";
 
@@ -20,6 +21,7 @@ const providers = [
 ];
 
 export function ProviderMarquee() {
+  const copy = useCopy();
   const [paused, setPaused] = useState(false);
 
   return (
@@ -31,7 +33,7 @@ export function ProviderMarquee() {
               key={String(duplicate)}
               className={styles.providers}
               aria-hidden={duplicate || undefined}
-              aria-label={duplicate ? undefined : "Model providers"}
+              aria-label={duplicate ? undefined : copy("Model providers")}
             >
               {providers.map(({ image, name, width, height }) => (
                 <li key={image}>
@@ -50,7 +52,7 @@ export function ProviderMarquee() {
       <button
         type="button"
         className={styles.providerControl}
-        aria-label={paused ? "Resume provider logos" : "Pause provider logos"}
+        aria-label={copy(paused ? "Resume provider logos" : "Pause provider logos")}
         onClick={() => setPaused(!paused)}
       >
         <HugeiconsIcon icon={paused ? PlayIcon : PauseIcon} size={16} strokeWidth={1.5} aria-hidden="true" />

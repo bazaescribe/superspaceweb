@@ -160,7 +160,7 @@ export const pricingFaq = {
 
 export const pricingPage = {
   hero: {
-    title: ["Scale your operations,", "not your headcount."],
+    title: "Scale your operations, not your headcount.",
     text: "Predictable pricing that grows with the work your business does.",
   },
   capabilities: {
