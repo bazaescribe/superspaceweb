@@ -314,3 +314,24 @@
     }
   }
 }
+
+@layer page {
+  @media (768px <= width < 960px) {
+    .editorial .header__nav-link {
+      padding-inline: 6px;
+    }
+
+    .editorial .header__sign-in {
+      width: 36px;
+      padding: 0;
+    }
+
+    .editorial .header__sign-in-label {
+      display: none;
+    }
+
+    .editorial .header__sign-in-icon {
+      display: block;
+    }
+  }
+}
