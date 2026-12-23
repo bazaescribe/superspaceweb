@@ -32,13 +32,20 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 function PricingPage({ locale }: { locale: string }) {
   return (
     <MarketingLayout>
-      <PageHero id="pricing-title" title={pricingPage.hero.title} text={pricingPage.hero.text}>
+      <PageHero
+        id="pricing-title"
+        title={pricingPage.hero.title}
+        text={pricingPage.hero.text}
+        variant="pricing"
+        placement="pricing_hero"
+        secondary={{ label: "Explore the platform", href: "/ontology" }}
+      >
         <EditorialCarousel
           label="Plans"
           tileWidth={360}
           tileHeight={510}
           staggerEntrance
-          trailing={<TextLink href="/product">Explore the platform</TextLink>}
+          trailing={<TextLink href="/ontology">Explore the platform</TextLink>}
         >
           {plans.map((plan) => (
             <PlanCard key={plan.id} plan={plan} />
@@ -60,7 +67,7 @@ function PricingPage({ locale }: { locale: string }) {
         />
         <FeatureGrid items={planCapabilities} />
         <div style={{ marginTop: 48 }}>
-          <TextLink href="/product" variant="filled">
+          <TextLink href="/ontology" variant="filled">
             Explore the platform
           </TextLink>
         </div>

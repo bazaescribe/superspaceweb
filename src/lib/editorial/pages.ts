@@ -34,7 +34,7 @@ export const home = {
         title: "Connected assistants",
         text: "Give customers and teams access to real operational information.",
       },
-    ],
+    ] as const,
   },
   foundation: {
     title: "One foundation for every intelligent operation.",

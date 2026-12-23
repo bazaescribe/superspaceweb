@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState, type KeyboardEvent, type ReactNode } from "react";
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { useScrollEntrance } from "@/hooks/use-scroll-entrance";
 import { useCopy } from "@/i18n/copy";
@@ -11,7 +11,9 @@ import { AnimatedMetric } from "./animated-metric";
 import styles from "./intelligence.module.css";
 
 export function Reliability() {
-  const [active, setActive] = useState(0);
+  const [active, setActive] = useState(reliabilityCategories.length - 1);
+  const id = useId();
+  const copy = useCopy();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const { label, rates } = reliabilityCategories[active];
   const { value, description } = failureComparison(rates);
@@ -32,7 +34,7 @@ export function Reliability() {
 
   return (
     <div>
-      <div className={styles.tabs} role="tablist" aria-label="Task categories">
+      <div className={styles.tabs} role="tablist" aria-label={copy("Task categories")}>
         {reliabilityCategories.map(({ label }, index) => (
           <button
             key={label}
@@ -40,44 +42,37 @@ export function Reliability() {
               tabs.current[index] = button;
             }}
             type="button"
-            id={`reliability-tab-${index}`}
+            id={`${id}-tab-${index}`}
             role="tab"
             aria-selected={index === active}
-            aria-controls={`reliability-panel-${index}`}
+            aria-controls={`${id}-panel-${index}`}
             tabIndex={index === active ? 0 : -1}
             onClick={() => setActive(index)}
             onKeyDown={(event) => handleKey(event, index)}
           >
-            {label}
+            {copy(label)}
           </button>
         ))}
       </div>
-      <div
-        id={`reliability-panel-${active}`}
-        role="tabpanel"
-        aria-labelledby={`reliability-tab-${active}`}
-        tabIndex={0}
-      >
+      <div id={`${id}-panel-${active}`} role="tabpanel" aria-labelledby={`${id}-tab-${active}`} tabIndex={0}>
         <ReliabilityFigure label={label} rates={rates}>
           <AnimatedMetric
-            label="Illustrative"
+            label={copy("Illustrative")}
             value={value ? Number.parseFloat(value) : undefined}
             format={value === "0%" ? "percent" : "multiplier"}
             description={
-              value ? `${description} on ${label.toLowerCase()} tasks compared with an LLM using tools.` : description
+              value
+                ? copy("{comparison} on {category} tasks compared with an LLM using tools.")
+                    .replace("{comparison}", copy(description))
+                    .replace("{category}", copy(label).toLocaleLowerCase())
+                : copy(description)
             }
           />
         </ReliabilityFigure>
       </div>
       {reliabilityCategories.map(({ label }, index) =>
         index === active ? null : (
-          <div
-            key={label}
-            id={`reliability-panel-${index}`}
-            role="tabpanel"
-            aria-labelledby={`reliability-tab-${index}`}
-            hidden
-          />
+          <div key={label} id={`${id}-panel-${index}`} role="tabpanel" aria-labelledby={`${id}-tab-${index}`} hidden />
         ),
       )}
     </div>
@@ -107,7 +102,7 @@ function ReliabilityFigure({
           ref={home ? ref : undefined}
           className={styles.bars}
           role="img"
-          aria-label={`${copy(label)}. Superspace ${rates.superspace}%. LLM + Tools ${rates.baseline}%.`}
+          aria-label={`${copy(label)}. Superspace ${rates.superspace}%. ${copy("LLM + Tools")} ${rates.baseline}%.`}
         >
           {[
             { label: "Superspace", value: rates.superspace, brand: true },
@@ -149,8 +144,13 @@ function ReliabilityFigure({
           </>
         ) : (
           <>
-            Illustrative task success rates: {rates.superspace}% with Superspace vs. {rates.baseline}% with an LLM using
-            tools.
+            {copy(
+              "Illustrative task success rates: {superspace}% with Superspace vs. {baseline}% with an LLM using tools.",
+            )
+              .replace("{superspace}", String(rates.superspace))
+              .replace("{baseline}", String(rates.baseline))}
+            <br />
+            {copy("Preliminary internal benchmark. Results are specific to the experimental setup.")}
           </>
         )}
       </figcaption>

@@ -31,7 +31,10 @@ The operational model, state engine, and shared runtime have been demonstrated i
 ## Official sources
 
 - [Superspace](https://superspaceos.com/en): The value proposition, operator experience, and illustrative workflows.
-- [Product](https://superspaceos.com/en/product): Inbox, record workspaces, governed actions, proposals, and activity history.
+- [Ontology](https://superspaceos.com/en/ontology): The objects, relationships, rules, and capabilities that model a business.
+- [Operations](https://superspaceos.com/en/operations): Workflows, business rules, actions, and operational exceptions.
+- [Intelligence](https://superspaceos.com/en/intelligence): Operational context for AI and illustrative reliability and inference-cost scenarios.
+- [Applications](https://superspaceos.com/en/applications): Examples of applications built on shared records and rules.
 - [Capabilities](https://superspaceos.com/en/capabilities): Resource Allocation and examples across operations.
 - [How it works](https://superspaceos.com/en/how-it-works): Assisted implementation, managed software, platform architecture, and product status.
 - [FAQ](https://superspaceos.com/en/faq): What to start with and how Superspace works with your team.

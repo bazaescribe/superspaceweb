@@ -222,23 +222,23 @@
   }
 
   @media (max-width: 767px) {
-    :root:has(.home-editorial) {
+    :root:has(.editorial .header--editorial) {
       --home-chrome-background: #141414;
       --home-chrome-top: 1px;
       background-color: var(--home-chrome-background);
     }
 
-    body:has(.home-editorial) {
+    body:has(.editorial .header--editorial) {
       background-color: var(--home-chrome-background);
     }
 
-    .home-editorial {
+    .editorial:has(.header--editorial) {
       --header-height: calc(64px + var(--home-chrome-top));
       --home-chrome-radius: 16px;
       background: var(--home-chrome-background);
     }
 
-    .home-editorial .header.header--home {
+    .editorial .header.header--editorial {
       /* Safari extends the solid background of the fixed bar into its status area. */
       background: var(--home-chrome-background);
       padding-block-start: var(--home-chrome-top);
@@ -251,7 +251,7 @@
     }
 
     /* The corners expose the fixed dark backing, even over light page content. */
-    .home-editorial .header.header--home::before {
+    .editorial .header.header--editorial::before {
       content: "";
       position: absolute;
       inset: var(--home-chrome-top) 0 0;
@@ -262,25 +262,55 @@
       transition: background-color 300ms var(--ease-standard);
     }
 
-    .home-editorial .header.header--home.header--menu-open::before {
+    .editorial .header.header--editorial.header--menu-open::before {
       background-color: var(--home-chrome-background);
     }
 
-    body:has(.home-editorial) .mobile-nav__inner {
+    body:has(.editorial .header--editorial) .mobile-nav__inner {
       padding-top: calc(64px + 32px + var(--home-chrome-top));
     }
 
-    .home-editorial .site-footer .v2-footer {
+    .editorial .site-footer .v2-footer {
       width: calc(100% - 48px);
     }
 
-    .home-editorial .editorial-footer-links {
+    .editorial .editorial-footer-links {
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 24px;
     }
 
-    .home-editorial :is(.hero-actions, #closing) .editorial-button {
+    .editorial :is(.hero-actions, #closing) .editorial-button {
       min-height: 33px;
+    }
+  }
+}
+
+@layer page {
+  .editorial[data-theme="light"],
+  .editorial .header[data-theme="light"] {
+    --color-background: #fafafa;
+    --color-background-secondary: #f5f5f5;
+    --color-content: #1a1a1a;
+    --color-content-secondary: rgb(26 26 26 / 0.7);
+    --color-content-tertiary: rgb(26 26 26 / 0.45);
+    --color-border: rgb(26 26 26 / 0.06);
+  }
+
+  @media (min-width: 768px) {
+    .editorial .header__inner {
+      width: min(1280px, 100% - 64px);
+    }
+
+    .editorial .header__actions {
+      flex-direction: row-reverse;
+    }
+
+    .editorial .header__cta {
+      clip-path: none;
+    }
+
+    .editorial .header__cta-content {
+      padding-left: 0;
     }
   }
 }

@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Analytics } from "@/components/analytics";
 import { JsonLd } from "@/components/json-ld";
 import { siteDescription, siteName, siteUrl } from "@/lib/seo";
@@ -39,6 +39,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     manifest: "/manifest.webmanifest",
   };
 }
+
+export const viewport: Viewport = {
+  themeColor: [{ media: "(max-width: 767px)", color: "#141414" }],
+};
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
