@@ -61,12 +61,16 @@ export function Brand({
 const desktopNavigation = [
   ...platformPillars.map(({ id, href, label }) => ({ href, label: id === "applications" ? "Apps" : label })),
   { href: "/pricing", label: "Pricing" },
+  { href: "/labs", label: "Labs" },
+  { href: "/company", label: "Company" },
 ];
 
 const mobileNavigation = [
   { href: "/", label: "Home" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/engineering-blog", label: "Blog" },
+  { href: "/labs", label: "Labs" },
+  { href: "/company", label: "Company" },
+  { href: "/journal", label: "Journal" },
 ] as const;
 
 const shadeTransition = { duration: 0.3, ease: motionEase };

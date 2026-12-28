@@ -1,23 +1,32 @@
 import { setRequestLocale } from "next-intl/server";
+
 import { CompanyStory } from "@/components/company-story";
-import { aboutSections } from "@/lib/editorial-content";
 import { createPageMetadata } from "@/i18n/metadata";
+import { aboutSections } from "@/lib/editorial-content";
+import { draftsAreVisible, getFeaturedInputs, getFeaturedPublications } from "@/lib/institutional-content";
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   return createPageMetadata({
-    title: "Company — Building software around the way businesses work",
+    title: "Company — Foundations for the autonomous enterprise",
     description:
-      "Why Superspace exists, where the product stands today, the founder behind it, and the long-term vision of an autonomous enterprise where people and AI run operations together.",
+      "Superspace's identity, technological thesis, origins, selected writing, and long-term ambition for governed autonomous operations.",
     path: "/company",
   });
 }
-function CompanyPage() {
-  return <CompanyStory chapters={aboutSections} about />;
-}
 
-export default async function LocalizedPage({ params }: { params: Promise<{ locale: string }> }) {
+export default async function LocalizedCompanyPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
-  return <CompanyPage />;
+  const inputs = getFeaturedInputs();
+  return (
+    <CompanyStory
+      chapters={aboutSections}
+      about
+      publications={getFeaturedPublications(locale)}
+      inputs={inputs}
+      showInputs={inputs.length > 0 || draftsAreVisible()}
+    />
+  );
 }

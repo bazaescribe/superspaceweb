@@ -124,6 +124,8 @@ export const footerGroups = [
     title: "Company",
     links: [
       { label: "About us", href: "/company" },
+      { label: "Labs", href: "/labs" },
+      { label: "Journal", href: "/journal" },
       { label: "Manifesto", href: "/manifesto" },
       { label: "Careers", href: "/careers" },
     ],

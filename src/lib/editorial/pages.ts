@@ -53,6 +53,11 @@ export const home = {
       },
     ],
   },
+  institutional: {
+    eyebrow: "Beyond the platform",
+    title: "Building the foundations of the autonomous enterprise.",
+    text: "Today, Superspace helps companies deploy reliable AI across their operations. Our long-term ambition extends toward increasingly autonomous digital and physical operations.",
+  },
   partners: {
     title: "Help us shape the future of intelligent operations.",
     text: "We’re inviting ambitious companies to work directly with our founding team, solve their most pressing operational challenges and shape the next generation of enterprise software.",

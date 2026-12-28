@@ -361,7 +361,37 @@
   color: #fff;
 }
 
+.institutional {
+  display: grid;
+  grid-template-columns: minmax(140px, 1fr) minmax(0, 3fr);
+  gap: 32px;
+  padding-block: 24px;
+}
+.institutional > span {
+  color: var(--color-content-secondary);
+  font: 500 0.75rem/1.4 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.institutional > div > div:first-child {
+  margin-bottom: 0;
+}
+.institutionalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 24px;
+}
+
 @media (max-width: 767px) {
+  .institutional {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .institutionalLinks {
+    align-items: flex-start;
+    flex-direction: column;
+  }
   .programLogos {
     gap: 24px;
   }

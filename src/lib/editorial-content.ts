@@ -5,13 +5,13 @@ export const aboutSections: EditorialChapter[] = [
   {
     id: "idea",
     label: "The idea",
-    title: "Building software around the way businesses work.",
+    title: "Building the foundations of the autonomous enterprise.",
     blocks: [
       {
-        text: "Every business operates differently. We believe its software should reflect that.",
+        text: "Superspace is a technology company exploring how computation, intelligence, and operational infrastructure can transform the way enterprises operate.",
       },
       {
-        text: "Superspace is building a new foundation for operational software. One that adapts to how organizations actually work, evolves as they grow, and makes sophisticated technology accessible without requiring every company to build it from scratch.",
+        text: "Today, we build reliable AI and managed operational software around how a business works. Our long-term ambition reaches further without changing what the platform delivers now.",
       },
       {
         text: "Different businesses. One underlying engine. Endless ways to operate.",
@@ -133,6 +133,36 @@ export const aboutSections: EditorialChapter[] = [
       },
       {
         text: "We’re starting with operations leaders in manufacturing, beginning with one bounded workflow alongside a design partner in Latin America.",
+      },
+    ],
+  },
+  {
+    id: "beyond",
+    label: "Beyond the platform",
+    title: "One architecture. A wider operational world.",
+    blocks: [
+      {
+        text: "Our current work joins enterprise AI with operational models and governed execution.",
+      },
+      {
+        text: "Over time, the same thesis may extend into machine perception, natural interfaces, connected operations, simulation, autonomous systems, and physical autonomy.",
+      },
+      {
+        text: "These are areas we intend to explore. They are not existing commercial capabilities or announced products.",
+        strong: true,
+      },
+    ],
+  },
+  {
+    id: "origins",
+    label: "Our origins",
+    title: "Built in Mexico. Intended for the world.",
+    blocks: [
+      {
+        text: "Superspace is being built in Mexico with global technological and commercial ambitions.",
+      },
+      {
+        text: "Where we started shapes our point of view, not the limits of what we intend to build.",
       },
     ],
   },

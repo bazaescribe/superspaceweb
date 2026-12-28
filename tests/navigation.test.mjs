@@ -10,9 +10,11 @@ test("primary groups recognize exact and nested routes", () => {
     assert.equal(navigationState(`/${group}-other`, `/${group}`), undefined);
   }
 });
-test("contact belongs to Company while home and legal stay neutral", () => {
-  assert.equal(navigationState("/contact", "/company"), "location");
-  for (const path of ["/", "/privacy", "/terms", "/solutions"]) {
+test("Company groups institutional routes while home and legal stay neutral", () => {
+  for (const path of ["/contact", "/journal", "/journal/founder-letter", "/manifesto", "/careers"]) {
+    assert.equal(navigationState(path, "/company"), "location");
+  }
+  for (const path of ["/", "/privacy", "/terms", "/solutions", "/labs"]) {
     assert.equal(navigationState(path, "/company"), undefined);
   }
   assert.equal(navigationState("/contact", "/platform"), undefined);

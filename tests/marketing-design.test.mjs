@@ -59,7 +59,7 @@ test("footer preserves Figma ordering, canonical routes and working destinations
       ["Home", "Pricing"],
       ["Ontology", "Operations", "Intelligence", "Applications"],
       ["Logistics", "Distribution", "Manufacturing"],
-      ["About us", "Manifesto", "Careers"],
+      ["About us", "Labs", "Journal", "Manifesto", "Careers"],
       ["LinkedIn", "X (Twitter)", "Mail"],
       ["Privacy Policy", "Terms of service"],
     ],
