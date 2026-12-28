@@ -11,10 +11,10 @@ export const aboutSections: EditorialChapter[] = [
         text: "Superspace is a technology company exploring how computation, intelligence, and operational infrastructure can transform the way enterprises operate.",
       },
       {
-        text: "Today, we build reliable AI and managed operational software around how a business works. Our long-term ambition reaches further without changing what the platform delivers now.",
+        text: "For operations teams, Superspace turns business data, rules, and workflows into one managed platform where people and AI can see what needs attention and act safely.",
       },
       {
-        text: "Different businesses. One underlying engine. Endless ways to operate.",
+        text: "Our long-term ambition extends toward increasingly autonomous digital and physical operations.",
         strong: true,
       },
     ],

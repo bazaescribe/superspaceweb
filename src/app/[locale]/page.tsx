@@ -129,8 +129,12 @@ function Home() {
           <div>
             <SectionHeading id="beyond-platform-title" title={institutional.title} text={institutional.text} />
             <div className={styles.institutionalLinks}>
-              <TextLink href="/company">About Superspace</TextLink>
-              <TextLink href="/labs">Explore Superspace Labs</TextLink>
+              <TextLink href="/company" variant="filled">
+                About Superspace
+              </TextLink>
+              <TextLink href="/labs" variant="filled">
+                Explore Superspace Labs
+              </TextLink>
             </div>
           </div>
         </div>

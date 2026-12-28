@@ -26,13 +26,13 @@ function Labs({ locale }: { locale: string }) {
       <PageHero
         id="labs-title"
         title="Exploring the frontier of autonomous operations."
-        text="Superspace Labs documents technical questions that may shape how enterprises perceive, understand, and act."
+        text="Superspace Labs explores technical questions behind future autonomous operations."
       />
       <Section id="directions">
         <SectionHeading
           id="directions-title"
           title="Research directions"
-          text="Areas we intend to explore. They are not product announcements or claims of active research programs."
+          text="These are future research areas, not current products."
           spacing="lg"
         />
         <ol className={styles.grid}>
