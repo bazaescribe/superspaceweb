@@ -30,15 +30,16 @@ export function CompanyStory({
   ];
 
   return (
-    <HeaderThemeScope defaultTone="dark" data-theme="dark" className="site-v2 dark-redesign">
+    <HeaderThemeScope defaultTone="light" data-theme="light" className="site-v2 editorial company-editorial">
       <a className="skip-link" href="#main-content">
         {copy("Skip to content")}
       </a>
-      <Header desktopBookingLabel="Book a demo" editorial />
+      <Header desktopBookingLabel="Book a demo" editorial mobileCtaAlways />
       <main id="main-content" className={styles.layout}>
         <aside className={styles.aside}>
           <SectionMap sections={map} />
           <nav className={styles.related} aria-label={copy("More about Superspace")}>
+            <span className={styles.relatedLabel}>{copy("More about Superspace")}</span>
             <Link href="/journal">{copy("Journal")}</Link>
             <Link href={about ? "/manifesto" : "/company"}>{copy(about ? "Manifesto" : "Company")}</Link>
             <Link href="/labs">{copy("Labs")}</Link>
@@ -53,6 +54,7 @@ export function CompanyStory({
               className={styles.chapter}
               aria-labelledby={`${chapter.id}-title`}
             >
+              <span className={styles.chapterLabel}>{copy(chapter.label)}</span>
               {index === 0 ? (
                 <HeroHeading id={`${chapter.id}-title`}>{copy(chapter.title)}</HeroHeading>
               ) : (
@@ -127,7 +129,7 @@ export function CompanyStory({
           )}
         </article>
       </main>
-      <Footer />
+      <Footer cta={null} compact home />
     </HeaderThemeScope>
   );
 }

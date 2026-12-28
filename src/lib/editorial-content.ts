@@ -8,21 +8,21 @@ export const aboutSections: EditorialChapter[] = [
     title: "Building the foundations of the autonomous enterprise.",
     blocks: [
       {
+        text: "For operations teams, Superspace turns business data, rules, and workflows into one managed platform where people and AI can see what needs attention and act safely.",
+        strong: true,
+      },
+      {
         text: "Superspace is a technology company exploring how computation, intelligence, and operational infrastructure can transform the way enterprises operate.",
       },
       {
-        text: "For operations teams, Superspace turns business data, rules, and workflows into one managed platform where people and AI can see what needs attention and act safely.",
-      },
-      {
-        text: "Our long-term ambition extends toward increasingly autonomous digital and physical operations.",
-        strong: true,
+        text: "Our long-term ambition extends toward increasingly autonomous digital and physical operations. This is a direction, not a description of today’s product.",
       },
     ],
   },
   {
     id: "story",
     label: "Our story",
-    title: "Our Story.",
+    title: "Our story.",
     blocks: [
       {
         text: "We’ve seen the same problem across very different businesses.",

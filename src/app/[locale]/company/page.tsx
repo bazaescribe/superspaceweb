@@ -1,3 +1,5 @@
+import "../../editorial.css";
+
 import { setRequestLocale } from "next-intl/server";
 
 import { CompanyStory } from "@/components/company-story";

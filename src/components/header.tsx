@@ -239,7 +239,13 @@ export function Header({
   tone: toneOverride,
   desktopBookingLabel,
   editorial = false,
-}: { tone?: HeaderTone; desktopBookingLabel?: string; editorial?: boolean } = {}) {
+  mobileCtaAlways = false,
+}: {
+  tone?: HeaderTone;
+  desktopBookingLabel?: string;
+  editorial?: boolean;
+  mobileCtaAlways?: boolean;
+} = {}) {
   const localizeCopy = useCopy();
   const pathname = usePathname();
   const home = pathname === "/";
@@ -265,7 +271,7 @@ export function Header({
   const [heroActionsPassed, setHeroActionsPassed] = useState(false);
   // The floating CTA steps aside while the Monday product demonstration is on screen.
   const [demoInView, setDemoInView] = useState(false);
-  const showCta = (!usesHeroCtaTrigger || heroActionsPassed) && !demoInView;
+  const showCta = (mobileCtaAlways || !usesHeroCtaTrigger || heroActionsPassed) && !demoInView;
   const showDesktopCta = !!desktopBookingLabel || showCta;
   const buttonRef = useRef<HTMLButtonElement>(null);
   const chromeRef = useRef<HTMLElement>(null);
