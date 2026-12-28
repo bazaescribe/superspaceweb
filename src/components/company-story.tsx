@@ -34,7 +34,7 @@ export function CompanyStory({
       <a className="skip-link" href="#main-content">
         {copy("Skip to content")}
       </a>
-      <Header desktopBookingLabel="Book a demo" />
+      <Header desktopBookingLabel="Book a demo" editorial />
       <main id="main-content" className={styles.layout}>
         <aside className={styles.aside}>
           <SectionMap sections={map} />
