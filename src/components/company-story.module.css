@@ -108,27 +108,17 @@
   padding-top: 72px;
 }
 
-.chapterLabel {
-  display: block;
-  margin-bottom: 20px;
-  color: var(--color-content-tertiary);
-  font-size: 0.6875rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-}
-
 .chapter h1 {
   max-width: var(--editorial-heading-max);
-  margin: 0 0 32px;
-  font: 700 clamp(2.5rem, 1rem + 4.2vw, 4.5rem) / 1.1 var(--font-heading);
+  margin: 0 0 24px;
+  font: 700 2rem/1.25 var(--font-heading);
   letter-spacing: -0.02em;
 }
 
 .chapter h2 {
   max-width: var(--editorial-heading-max);
-  margin: 0 0 24px;
-  font: 700 2rem/2.5rem var(--font-heading);
+  margin: 0 0 20px;
+  font: 700 1.5rem/1.33 var(--font-heading);
   letter-spacing: -0.01em;
 }
 
@@ -348,14 +338,14 @@
   }
 
   .chapter h1 {
-    margin-bottom: 32px;
-    font-size: 2.5rem;
-    line-height: 1.1;
+    margin-bottom: 24px;
+    font-size: 1.5rem;
+    line-height: 2rem;
   }
 
   .chapter h2 {
-    font-size: 2rem;
-    line-height: 2.5rem;
+    font-size: 1.25rem;
+    line-height: 1.4;
   }
 
   .chapter p:first-of-type {

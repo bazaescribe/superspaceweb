@@ -54,7 +54,6 @@ export function CompanyStory({
               className={styles.chapter}
               aria-labelledby={`${chapter.id}-title`}
             >
-              <span className={styles.chapterLabel}>{copy(chapter.label)}</span>
               {index === 0 ? (
                 <HeroHeading id={`${chapter.id}-title`}>{copy(chapter.title)}</HeroHeading>
               ) : (
