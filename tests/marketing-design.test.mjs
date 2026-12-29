@@ -59,7 +59,7 @@ test("footer preserves Figma ordering, canonical routes and working destinations
       ["Home", "Pricing"],
       ["Ontology", "Operations", "Intelligence", "Applications"],
       ["Logistics", "Distribution", "Manufacturing"],
-      ["About us", "Manifesto", "Careers"],
+      ["About us", "Labs", "Journal", "Manifesto", "Careers"],
       ["LinkedIn", "X (Twitter)", "Mail"],
       ["Privacy Policy", "Terms of service"],
     ],
@@ -78,6 +78,16 @@ test("footer preserves Figma ordering, canonical routes and working destinations
         }
       } else assert.ok(new URL(href).protocol === "https:");
     }
+});
+
+test("desktop navigation groups platform pillars in one accessible popover", () => {
+  const header = read("src/components/header.tsx").toString();
+  assert.match(header, /<PlatformMenu \/>/);
+  assert.match(header, /aria-controls="platform-navigation"/);
+  assert.match(header, /aria-expanded=\{open\}/);
+  assert.match(header, /platformPillars\.map\(\(pillar\)/);
+  assert.match(header, /See how the platform fits together/);
+  assert.doesNotMatch(header, /\.\.\.platformPillars\.map/);
 });
 
 test("metadata rasters have the exact declared dimensions", () => {

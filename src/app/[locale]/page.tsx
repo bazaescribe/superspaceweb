@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 function Home() {
   const copy = useCopy();
   const locale = useLocale();
-  const { hero, foundation, intelligence, industries, partners } = home;
+  const { hero, foundation, intelligence, industries, institutional, partners } = home;
   return (
     <MarketingLayout home>
       <PageHero
@@ -119,6 +119,23 @@ function Home() {
               {copy("Become a design partner")}
               <HugeiconsIcon icon={ArrowRight02Icon} size={16} aria-hidden="true" />
             </Link>
+          </div>
+        </div>
+      </Section>
+
+      <Section id="beyond-platform">
+        <div className={styles.institutional}>
+          <span>{copy(institutional.eyebrow)}</span>
+          <div>
+            <SectionHeading id="beyond-platform-title" title={institutional.title} text={institutional.text} />
+            <div className={styles.institutionalLinks}>
+              <TextLink href="/company" variant="filled">
+                About Superspace
+              </TextLink>
+              <TextLink href="/labs" variant="filled">
+                Explore Superspace Labs
+              </TextLink>
+            </div>
           </div>
         </div>
       </Section>

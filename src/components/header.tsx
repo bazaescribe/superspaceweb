@@ -12,7 +12,7 @@ import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type SetStateAction } from "react";
 import { createPortal } from "react-dom";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Menu09Icon, Cancel01Icon, Login01Icon } from "@hugeicons/core-free-icons";
+import { Menu09Icon, Cancel01Icon, Login01Icon, ArrowDown01Icon } from "@hugeicons/core-free-icons";
 import { motion as motionTokens, motionEase } from "@/lib/motion";
 import { useHeaderTheme } from "@/components/header-theme";
 import type { HeaderTone } from "@/lib/header-theme";
@@ -59,14 +59,24 @@ export function Brand({
 }
 
 const desktopNavigation = [
-  ...platformPillars.map(({ id, href, label }) => ({ href, label: id === "applications" ? "Apps" : label })),
   { href: "/pricing", label: "Pricing" },
+  { href: "/labs", label: "Labs" },
+  { href: "/company", label: "Company" },
 ];
+
+const platformMenuDescriptions = {
+  ontology: "Model your business objects, relationships, and rules once.",
+  operations: "Run workflows, decisions, and exceptions with clear controls.",
+  intelligence: "Give AI the context and safe actions it needs.",
+  applications: "Build team workspaces from the same operational model.",
+} as const;
 
 const mobileNavigation = [
   { href: "/", label: "Home" },
   { href: "/pricing", label: "Pricing" },
-  { href: "/engineering-blog", label: "Blog" },
+  { href: "/labs", label: "Labs" },
+  { href: "/company", label: "Company" },
+  { href: "/journal", label: "Journal" },
 ] as const;
 
 const shadeTransition = { duration: 0.3, ease: motionEase };
@@ -118,6 +128,79 @@ function NavigationLink({ href, label }: { href: string; label: string }) {
   );
 }
 
+function PlatformMenu() {
+  const copy = useCopy();
+  const pathname = usePathname();
+  const [open, setOpen] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const active = platformPillars.some(({ href }) => navigationState(pathname, href));
+
+  useEffect(() => {
+    if (!open) return;
+    const onPointerDown = (event: PointerEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) setOpen(false);
+    };
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      buttonRef.current?.focus();
+    };
+    const onResize = () => {
+      if (window.matchMedia("(max-width: 767px)").matches) setOpen(false);
+    };
+    document.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("keydown", onKeyDown);
+    window.addEventListener("resize", onResize);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("keydown", onKeyDown);
+      window.removeEventListener("resize", onResize);
+    };
+  }, [open]);
+
+  return (
+    <div
+      className="platform-menu"
+      ref={rootRef}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
+      }}
+    >
+      <button
+        ref={buttonRef}
+        type="button"
+        className="header__nav-link platform-menu__trigger"
+        aria-expanded={open}
+        aria-haspopup="true"
+        aria-controls="platform-navigation"
+        aria-current={active ? "location" : undefined}
+        onClick={() => setOpen((current) => !current)}
+      >
+        {copy("Platform")}
+        <HugeiconsIcon icon={ArrowDown01Icon} size={14} strokeWidth={1.75} aria-hidden="true" />
+      </button>
+      {open && (
+        <div id="platform-navigation" className="platform-menu__popover" aria-label={copy("Platform")}>
+          {platformPillars.map((pillar) => (
+            <Link className="platform-menu__item" href={pillar.href} key={pillar.id} onClick={() => setOpen(false)}>
+              <span className="platform-menu__item-title">
+                {copy(pillar.label)}
+                <span aria-hidden="true">→</span>
+              </span>
+              <span className="platform-menu__item-text">{copy(platformMenuDescriptions[pillar.id])}</span>
+            </Link>
+          ))}
+          <Link className="platform-menu__overview" href="/product" onClick={() => setOpen(false)}>
+            {copy("See how the platform fits together")}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      )}
+    </div>
+  );
+}
+
 function MobileNavLink({
   href,
   label,
@@ -156,11 +239,20 @@ export function Header({
   tone: toneOverride,
   desktopBookingLabel,
   editorial = false,
-}: { tone?: HeaderTone; desktopBookingLabel?: string; editorial?: boolean } = {}) {
+  mobileCtaAlways = false,
+}: {
+  tone?: HeaderTone;
+  desktopBookingLabel?: string;
+  editorial?: boolean;
+  mobileCtaAlways?: boolean;
+} = {}) {
   const localizeCopy = useCopy();
   const pathname = usePathname();
   const home = pathname === "/";
-  const usesHeroCtaTrigger = home || desktopNavigation.some(({ href }) => pathname === href);
+  const usesHeroCtaTrigger =
+    home ||
+    desktopNavigation.some(({ href }) => pathname === href) ||
+    platformPillars.some(({ href }) => pathname === href || pathname.startsWith(`${href}/`));
   const headerTheme = useHeaderTheme();
   const tone = toneOverride ?? headerTheme?.tone ?? "dark";
   const dark = tone === "dark";
@@ -179,7 +271,7 @@ export function Header({
   const [heroActionsPassed, setHeroActionsPassed] = useState(false);
   // The floating CTA steps aside while the Monday product demonstration is on screen.
   const [demoInView, setDemoInView] = useState(false);
-  const showCta = (!usesHeroCtaTrigger || heroActionsPassed) && !demoInView;
+  const showCta = (mobileCtaAlways || !usesHeroCtaTrigger || heroActionsPassed) && !demoInView;
   const showDesktopCta = !!desktopBookingLabel || showCta;
   const buttonRef = useRef<HTMLButtonElement>(null);
   const chromeRef = useRef<HTMLElement>(null);
@@ -291,6 +383,7 @@ export function Header({
           <Brand inverse={!home && (open || dark)} />
         </Link>
         <div className="desktop-nav">
+          <PlatformMenu />
           {desktopNavigation.map((link) => (
             <NavigationLink key={link.href} {...link} />
           ))}

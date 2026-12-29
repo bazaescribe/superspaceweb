@@ -13,10 +13,10 @@ export function SectionMap({ sections }: { sections: { id: string; label: string
     const update = () => {
       frame = 0;
       const header = document.querySelector(".header")?.getBoundingClientRect().bottom ?? 64;
-      const mobileMap = window.matchMedia("(max-width: 720px)").matches
-        ? (navigation.current?.getBoundingClientRect().height ?? 0)
-        : 0;
-      const edge = header + mobileMap + 40;
+      const mobile = window.matchMedia("(max-width: 767px)").matches;
+      const mobileMap = mobile ? (navigation.current?.getBoundingClientRect().height ?? 0) : 0;
+      const readingLead = Math.min(320, window.innerHeight * 0.32);
+      const edge = header + mobileMap + readingLead;
       let current = sections[0].id;
       for (const { id } of sections)
         if ((document.getElementById(id)?.getBoundingClientRect().top ?? Infinity) <= edge) current = id;
@@ -41,7 +41,7 @@ export function SectionMap({ sections }: { sections: { id: string; label: string
   useEffect(() => {
     const nav = navigation.current;
     const item = nav?.querySelector<HTMLElement>('[aria-current="location"]');
-    if (!nav || !item || !window.matchMedia("(max-width: 720px)").matches) return;
+    if (!nav || !item || !window.matchMedia("(max-width: 767px)").matches) return;
     nav.scrollTo({
       left: item.offsetLeft - (nav.clientWidth - item.offsetWidth) / 2,
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",

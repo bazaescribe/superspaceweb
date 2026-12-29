@@ -5,24 +5,24 @@ export const aboutSections: EditorialChapter[] = [
   {
     id: "idea",
     label: "The idea",
-    title: "Building software around the way businesses work.",
+    title: "Building the foundations of the autonomous enterprise.",
     blocks: [
       {
-        text: "Every business operates differently. We believe its software should reflect that.",
-      },
-      {
-        text: "Superspace is building a new foundation for operational software. One that adapts to how organizations actually work, evolves as they grow, and makes sophisticated technology accessible without requiring every company to build it from scratch.",
-      },
-      {
-        text: "Different businesses. One underlying engine. Endless ways to operate.",
+        text: "For operations teams, Superspace turns business data, rules, and workflows into one managed platform where people and AI can see what needs attention and act safely.",
         strong: true,
+      },
+      {
+        text: "Superspace is a technology company exploring how computation, intelligence, and operational infrastructure can transform the way enterprises operate.",
+      },
+      {
+        text: "Our long-term ambition extends toward increasingly autonomous digital and physical operations. This is a direction, not a description of today’s product.",
       },
     ],
   },
   {
     id: "story",
     label: "Our story",
-    title: "Our Story.",
+    title: "Our story.",
     blocks: [
       {
         text: "We’ve seen the same problem across very different businesses.",
@@ -133,6 +133,36 @@ export const aboutSections: EditorialChapter[] = [
       },
       {
         text: "We’re starting with operations leaders in manufacturing, beginning with one bounded workflow alongside a design partner in Latin America.",
+      },
+    ],
+  },
+  {
+    id: "beyond",
+    label: "Beyond the platform",
+    title: "One architecture. A wider operational world.",
+    blocks: [
+      {
+        text: "Our current work joins enterprise AI with operational models and governed execution.",
+      },
+      {
+        text: "Over time, the same thesis may extend into machine perception, natural interfaces, connected operations, simulation, autonomous systems, and physical autonomy.",
+      },
+      {
+        text: "These are areas we intend to explore. They are not existing commercial capabilities or announced products.",
+        strong: true,
+      },
+    ],
+  },
+  {
+    id: "origins",
+    label: "Our origins",
+    title: "Built in Mexico. Intended for the world.",
+    blocks: [
+      {
+        text: "Superspace is being built in Mexico with global technological and commercial ambitions.",
+      },
+      {
+        text: "Where we started shapes our point of view, not the limits of what we intend to build.",
       },
     ],
   },

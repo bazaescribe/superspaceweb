@@ -3,6 +3,13 @@ export function navigationState(pathname: string, href: string): "page" | "locat
   const path = pathname.replace(/\/$/, "") || "/";
   if (href === "/") return path === "/" ? "page" : undefined;
   if (path === href) return "page";
-  if (path.startsWith(`${href}/`) || (href === "/company" && path === "/contact")) return "location";
+  if (
+    path.startsWith(`${href}/`) ||
+    (href === "/company" &&
+      ["/contact", "/journal", "/manifesto", "/careers"].some(
+        (route) => path === route || path.startsWith(`${route}/`),
+      ))
+  )
+    return "location";
   return undefined;
 }

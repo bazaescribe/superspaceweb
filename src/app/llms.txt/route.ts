@@ -38,6 +38,8 @@ The operational model, state engine, and shared runtime have been demonstrated i
 - [Capabilities](https://superspaceos.com/en/capabilities): Resource Allocation and examples across operations.
 - [How it works](https://superspaceos.com/en/how-it-works): Assisted implementation, managed software, platform architecture, and product status.
 - [FAQ](https://superspaceos.com/en/faq): What to start with and how Superspace works with your team.
+- [Labs](https://superspaceos.com/en/labs): Research directions and published experimental systems.
+- [Journal](https://superspaceos.com/en/journal): Published writing on engineering, research, operations, and company building.
 - [Contact](https://superspaceos.com/en/contact): Get in touch about a workflow.
 - [Superspace in Spanish](https://superspaceos.com/es): Spanish-language homepage and navigation.
 
